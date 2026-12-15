@@ -1,6 +1,6 @@
 # 技能与产物速查
 
-[返回首页](../README.md) · [操作步骤](getting-started.md) · [排查问题](faq.md)
+[返回首页](../README.md) · [协作流程图](../assets/workflow.svg) · [操作步骤](getting-started.md) · [排查问题](faq.md)
 
 下表以比赛目录为起点列出文件位置。点击技能名可查看详细说明。两个编号为 04 的技能可以按需选用，一个绘制数据图，另一个绘制思路图。
 
@@ -10,12 +10,19 @@
 | [00longrun-guard](../skills/00longrun-guard/SKILL.md) | 预计超过 30 分钟或脱离会话运行的任务 | Windows 监控记录、进度和异常通知 |
 | [01contest-select](../skills/01contest-select/SKILL.md) | 比较赛题、记录参赛队的选题理由 | `select/selection_handoff.json` |
 | [02contest-analysis](../skills/02contest-analysis/SKILL.md) | 确定各问目标、数据处理和验证口径 | `analysis/02_求解规格.md` |
-| [03model-solve](../skills/03model-solve/SKILL.md) | 运行基线、比较主方案、记录检验 | `solve/workflow_status.json` 和 `solve/artifacts_manifest.json` |
+| [03model-solve](../skills/03model-solve/SKILL.md) | 先求解基线，经参赛队确认后再按需运行主方案 | `solve/workflow_status.json` 和 `solve/artifacts_manifest.json` |
 | [04sci-plot](../skills/04sci-plot/SKILL.md) | 把计算结果绘成科研图 | `plot/` 下的 PNG、FIG 和 `charts_manifest.json` |
 | [04mind-plot](../skills/04mind-plot/SKILL.md) | 表达问题依赖、建模路线或算法流程 | `Mind/` 下的 PPTX、PNG 和 `mind_manifest.json` |
-| [05paper-write](../skills/05paper-write/SKILL.md) | 根据确认的结果安排论文结构和正文 | `write/main.tex` 与各章节 |
+| [05paper-write](../skills/05paper-write/SKILL.md) | 根据确认的结果拟定框架，撰写正文和摘要 | `write/main.tex` 与各章节 |
 | [06paper-review](../skills/06paper-review/SKILL.md) | 润色前初审、润色后复核 | `write/COMPILE_REPORT.md` 和对应的 JSON |
-| [07paper-polish](../skills/07paper-polish/SKILL.md) | 逐条审阅并应用语言修改 | `write/main_polished.tex` 与 `write/POLISH_REPORT.json` |
+| [07paper-polish](../skills/07paper-polish/SKILL.md) | 提出修改建议，逐条确认后润色 | `write/main_polished.tex` 与 `write/POLISH_REPORT.json` |
+
+## 同一技能为什么会出现两次
+
+- `03model-solve` 先完成基线求解。参赛队可以在检验通过后直接采用基线，也可以继续运行主方案。两次求解之间需要参赛队明确选择。
+- `06paper-review` 第一次检查初稿 `main.pdf`，第二次在润色后检查 `main_polished.pdf`。初稿通过验收后，润色版仍需重新编译和逐页复核。
+
+论文框架由 `05paper-write` 在写作过程中生成。若直接采用基线，写作时使用基线结果与共享数据。若完成主方案或基线精修，则根据确认后的结果和对比材料写作。
 
 ## 各阶段如何交接
 
