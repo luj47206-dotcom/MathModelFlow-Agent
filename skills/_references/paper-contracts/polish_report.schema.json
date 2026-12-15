@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "polish_report.schema.json",
+  "title": "Polish Report — 07paper-polish",
+  "description": "07 润色报告。记录输入/输出 TeX 哈希与 post-polish 验收状态。stage3-review 要求 post-polish 06 报告通过，polish 报告仅作证据链的一部分。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "status", "generated_by", "generated_at",
+    "source_tex_sha256", "polished_tex_sha256", "post_polish_validation"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "status": {"enum": ["reviewed", "pending"]},
+    "generated_by": {"const": "07paper-polish"},
+    "generated_at": {"type": "string", "minLength": 1},
+    "source_tex_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$", "description": "润色前 write/main.tex 的 SHA-256"},
+    "polished_tex_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$", "description": "润色后 write/main_polished.tex 的 SHA-256"},
+    "post_polish_validation": {
+      "enum": ["pending", "passed"],
+      "description": "post-polish 06 验收状态；07 只标记 pending，由 post-polish 06 改为 passed"
+    },
+    "post_polish_validated_at": {
+      "type": "string",
+      "minLength": 1,
+      "description": "06 post-polish 验收完成并写入 passed 的时间"
+    },
+    "post_polish_compile_report_sha256": {
+      "type": "string",
+      "pattern": "^[A-Fa-f0-9]{64}$",
+      "description": "写入 passed 时当前 COMPILE_REPORT.json 的实算 SHA-256"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"post_polish_validation": {"const": "passed"}},
+        "required": ["post_polish_validation"]
+      },
+      "then": {
+        "required": ["post_polish_validated_at", "post_polish_compile_report_sha256"]
+      }
+    }
+  ]
+}

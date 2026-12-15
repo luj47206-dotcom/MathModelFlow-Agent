@@ -1,0 +1,119 @@
+\documentclass[zihao=-4, a4paper]{ctexart}
+% -------------------- 页面布局 --------------------
+\usepackage{geometry}
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm, headheight=0pt, headsep=0pt, footskip=1.5cm}
+% -------------------- 行距设置 --------------------
+\usepackage{setspace}
+\setstretch{1.5}                         % 1.5 倍行距
+% -------------------------------------------------
+\usepackage{fontspec}
+\setmainfont{Times New Roman}            % 英文主字体
+\usepackage{amsmath}                     % 数学公式环境（equation, align 等）
+\usepackage{amssymb}                     % 数学符号扩展（\because, \therefore 等）
+% -------------------- 图表与浮动体 --------------------
+\usepackage{graphicx}                    % 插入图片（\includegraphics）
+\graphicspath{{../}}                    % 图片根目录为项目根目录
+\usepackage{booktabs}                    % 三线表（\toprule, \midrule, \bottomrule）
+\usepackage{array}                       % 固定宽度表格列
+\usepackage{longtable}                   % 跨页长表（符号说明等）
+\renewcommand{\arraystretch}{0.8}        % 表格行高统一为 0.8
+\usepackage{float}                       % 浮动体 H 选项（强制在当前位置）
+\usepackage{titlesec}                    % 自定义 section 标题格式
+\usepackage{caption}                     % 图表标题格式
+\usepackage{fancyhdr}                    % 自定义页眉页脚
+% -------------------- 列表与缩进 --------------------
+\usepackage{enumitem}                    % 自定义列表样式（假设编号等）
+\usepackage{indentfirst}                 % 章节后第一段自动缩进
+\usepackage{listings}                    % 附录代码块（\lstlisting, \lstset）
+% -------------------- 标题控制 --------------------
+\usepackage{titling}                     % 控制 \maketitle 布局
+\setlength{\droptitle}{-2cm}             % 标题块上移 2cm（减少顶部空白）
+% -------------------- 各级标题格式 --------------------
+% 一级标题：黑体四号加粗，居中，编号用中文，段前17pt 段后16.5pt
+\titleformat{\section}{\centering\heiti\zihao{4}\bfseries}{\chinese{section}、}{0em}{}
+\titlespacing*{\section}{0pt}{17pt}{16.5pt}
+
+% 二级标题：黑体小四号加粗，段前段后13pt
+\titleformat{\subsection}{\heiti\zihao{-4}\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{13pt}{13pt}
+
+% 三级标题：黑体小四号加粗，段前段后13pt
+\titleformat{\subsubsection}{\heiti\zihao{-4}\bfseries}{\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}{0pt}{13pt}{13pt}
+
+% -------------------- 图表标题格式 --------------------
+\captionsetup[figure]{labelsep=quad, font={stretch=1.2, small}}         % 图标题：quad 分隔，1.2倍行距
+\captionsetup[table]{labelsep=quad, font={stretch=1.2, small}, position=top, skip=0.25\baselineskip}  % 表标题在表上方
+
+% -------------------- 页眉页脚设置 --------------------
+\pagestyle{fancy}
+\fancyhf{}                               % 清空默认页眉页脚
+\renewcommand{\headrulewidth}{0pt}       % 去掉页眉横线
+\fancyfoot[C]{\zihao{-5}\thepage}       % 页脚居中显示页码（小五号）
+
+% -------------------- 标题块格式 --------------------
+\pretitle{\begin{center}\heiti\zihao{3}\bfseries}   % 标题：三号黑体加粗居中
+	\posttitle{\par\end{center}\vspace{-1em}}            % 标题后收紧间距
+\preauthor{} \postauthor{} \predate{} \postdate{}    % 清空作者和日期
+
+% -------------------- 正文缩进 --------------------
+\setlength{\parindent}{2em}              % 段首缩进两个汉字
+
+% -------------------- 附录代码排版 --------------------
+% 配置 listings（仅在需要代码附录时生效；无代码附录时可整体删除本段）
+\renewcommand{\lstlistingname}{Listing 附录 B.}
+\captionsetup[lstlisting]{labelsep=space}
+\lstset{
+	basicstyle=\ttfamily\zihao{5}\linespread{1}\selectfont,       % 等宽字体，5号
+	numbers=left,                     % 行号在左侧
+	numberstyle=\scriptsize,          % 行号字体大小
+	stepnumber=1,                     % 每行都显示行号
+	frame=tb,                         % 顶部和底部画横线
+	captionpos=t,                     % 标题在顶部
+	breaklines=true,                  % 允许自动换行
+	keepspaces=true,                  % 保持空格缩进
+	tabsize=1,                        % Tab 宽度
+	xleftmargin=2em,                  % 整体右缩进，为行号留位
+	framexleftmargin=2em              % 顶底横线左延伸覆盖行号
+}
+
+% ======================================================================================================
+%  正文 —— 入口骨架
+%  由 render_main_tex.py 根据 paper_plan 填充 \input 列表。
+%  本文件不包含任何正文占位内容。
+% ======================================================================================================
+
+% 论文标题（由 05paper-write 根据选题填入）
+\title{论文标题}
+\author{}
+\date{}
+
+\begin{document}
+	% ---------- 标题页 ----------
+	\maketitle
+	\thispagestyle{fancy}                % 标题页也显示页脚页码
+	\pagenumbering{arabic}               % 阿拉伯数字页码
+
+	% ---------- 正文各章（sections/ 由 05 生成） ----------
+	\input{sections/01_abstract.tex}     % 摘要
+	\input{sections/02_restatement.tex}  % 问题的重述
+	\input{sections/03_analysis.tex}     % 问题的分析
+	\input{sections/04_assumptions.tex}  % 模型的假设与符号说明
+	\input{sections/05_symbols.tex}
+	% 条件准备章：仅当 paper_plan.preparation.chapter_enabled=true 时由 renderer 启用
+	\input{sections/06_preparation.tex}
+	% 各问模型章节：由 renderer 按 question_count 生成
+	\input{sections/07_problem1.tex}
+	\input{sections/08_problem2.tex}
+	\input{sections/09_problem3.tex}
+	\input{sections/validation.tex}       % 模型的检验
+	\input{sections/evaluation.tex}       % 模型的评价
+
+	% ---------- 参考文献（BibTeX：xelatex → bibtex → xelatex × 2） ----------
+	\bibliographystyle{unsrt}
+	\bibliography{references}
+
+	% ---------- 附录代码（可选） ----------
+	\input{sections/appendix.tex}
+
+\end{document}

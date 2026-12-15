@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stage2_handoff.schema.json",
+  "title": "Stage-2 Handoff Contract (pointer contract)",
+  "description": "阶段二→三唯一正式交接。JSON 为机器事实源：机器可读证据（claims/plots/tests/interfaces/stage_state）内联，纯 Markdown 内容（每问方案/核心结果/未改善指标/局限）以 sources[] 指针承载（权威文件路径 + SHA-256）。05 必须读取本文件并核验 sources[] 哈希后才使用。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_by",
+    "generated_at",
+    "stage_state",
+    "claims",
+    "plots",
+    "tests",
+    "interfaces",
+    "sources",
+    "counts"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "generated_by": {"const": "stage2-finalization"},
+    "generated_at": {"type": "string", "minLength": 1},
+    "stage_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "solve_stage",
+        "solution_basis",
+        "active_mode",
+        "optimality_classification",
+        "decision_domain_audit",
+        "optimality_boundary"
+      ],
+      "properties": {
+        "solve_stage": {"type": "string", "minLength": 1},
+        "solution_basis": {"enum": ["full_main", "baseline_refined", "baseline_only"]},
+        "active_mode": {"enum": ["baseline", "outcome"]},
+        "optimality_classification": {
+          "enum": ["global_optimum", "gap_bounded", "multi_start_best", "single_run_best", "local_refinement", null]
+        },
+        "decision_domain_audit": {"type": "object"},
+        "optimality_boundary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["allowed_phrasings", "banned_phrasings"],
+          "properties": {
+            "allowed_phrasings": {
+              "type": "array",
+              "items": {"type": "string", "minLength": 1},
+              "description": "02_求解规格.md 各问 §最优性说明 的「允许使用的结果表述」"
+            },
+            "banned_phrasings": {
+              "type": "array",
+              "items": {"type": "string", "minLength": 1},
+              "description": "02_求解规格.md 各问 §最优性说明 的「禁止使用的结果表述」"
+            }
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["chart_id", "core_claim", "evidence_role", "argument_role", "source"],
+        "properties": {
+          "chart_id": {"type": "string", "minLength": 1},
+          "core_claim": {"type": "string", "minLength": 1},
+          "evidence_role": {"type": "string", "minLength": 1},
+          "argument_role": {"type": "string", "minLength": 1},
+          "source": {"type": "string", "minLength": 1, "description": "来源 charts_manifest.json 相对路径"}
+        }
+      }
+    },
+    "plots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["asset_id", "path", "sha256", "argument_role", "core_claim", "mode"],
+        "properties": {
+          "asset_id": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": ["string", "null"], "description": "PNG 实算 SHA-256；文件缺失时为 null（由严格校验拒绝）"},
+          "argument_role": {"type": "string", "minLength": 1},
+          "core_claim": {"type": "string", "minLength": 1},
+          "mode": {"enum": ["baseline", "outcome", "shared"]}
+        }
+      }
+    },
+    "tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind"],
+        "properties": {
+          "kind": {"type": "string", "minLength": 1, "description": "smoke_test | smoke_test_detail | validation_report"},
+          "passed": {"type": ["boolean", "null"]},
+          "artifact_id": {"type": ["string", "null"]},
+          "performed_at": {"type": ["string", "null"]},
+          "path": {"type": ["string", "null"], "description": "指针：权威文件相对路径"},
+          "sha256": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "artifact_or_concept", "role", "interface_type"],
+        "properties": {
+          "from": {"type": "string", "minLength": 1},
+          "to": {"type": "string", "minLength": 1},
+          "artifact_or_concept": {"type": "string"},
+          "role": {"type": "string"},
+          "interface_type": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["purpose", "path", "sha256"],
+        "properties": {
+          "purpose": {"type": "string", "minLength": 1, "description": "指针用途：每问方案/核心结果/未改善指标/局限/检验等"},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["claim_count", "plot_count", "unimproved_metric_count", "limitation_count", "interface_count", "test_count"],
+      "properties": {
+        "claim_count": {"type": "integer", "minimum": 0},
+        "plot_count": {"type": "integer", "minimum": 0},
+        "unimproved_metric_count": {"type": "integer", "minimum": 0},
+        "limitation_count": {"type": "integer", "minimum": 0},
+        "interface_count": {"type": "integer", "minimum": 0},
+        "test_count": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "diagnosis-report.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "task_id", "generated_at_utc", "generated_by",
+    "request_trigger", "observed_state", "finding_class", "confidence",
+    "summary", "rationale", "evidence", "recommendation", "recovery_gates",
+    "recovery_authorized", "process_mutation_performed", "workflow_state_changed",
+    "human_confirmation_required"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "task_id": {"type": "string", "minLength": 1},
+    "generated_at_utc": {"type": "string", "format": "date-time"},
+    "generated_by": {"const": "Codex readonly diagnosis"},
+    "request_trigger": {"type": "string", "minLength": 1},
+    "observed_state": {"type": "string", "minLength": 1},
+    "finding_class": {"enum": ["transient_candidate", "environment", "resource", "process", "data_or_model", "inconclusive"]},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "summary": {"type": "string", "minLength": 1},
+    "rationale": {"type": "string", "minLength": 1},
+    "evidence": {"type": "array", "items": {"type": "string"}},
+    "recommendation": {"enum": ["resume_recommended", "manual_intervention_required", "observe"]},
+    "recovery_gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recovery_configured", "resume_safe_confirmed", "checkpoint_exists"],
+      "properties": {
+        "recovery_configured": {"type": "boolean"},
+        "resume_safe_confirmed": {"type": "boolean"},
+        "checkpoint_exists": {"type": "boolean"}
+      }
+    },
+    "recovery_authorized": {"const": false},
+    "process_mutation_performed": {"const": false},
+    "workflow_state_changed": {"const": false},
+    "human_confirmation_required": {"type": "boolean"}
+  }
+}

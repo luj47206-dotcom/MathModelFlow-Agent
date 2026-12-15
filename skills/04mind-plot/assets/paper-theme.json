@@ -1,0 +1,29 @@
+{
+  "canvas": {"width": 1280, "height": 720, "background": "#FFFFFF"},
+  "font": {
+    "family": "Microsoft YaHei",
+    "title": 25,
+    "subtitle": 11,
+    "nodeTitle": 14,
+    "nodeDetail": 10.5,
+    "regionTitle": 11.5
+  },
+  "colors": {
+    "ink": "#262B33",
+    "muted": "#707780",
+    "line": "#8F959B",
+    "blue": "#1B5EAC",
+    "blueLight": "#75ADD7",
+    "orange": "#E6711E",
+    "green": "#2E9161",
+    "gray": "#8F959B",
+    "grayLight": "#D2D5D8",
+    "softBlue": "#EAF2FA",
+    "softCyan": "#EDF6FB",
+    "softOrange": "#FDF0E7",
+    "softGreen": "#EAF6F0",
+    "softGray": "#F3F4F5"
+  },
+  "sequence": ["blue", "amber", "green", "rose"],
+  "limits": {"maxNodes": 16, "maxRegions": 6, "nodeTitleChars": 18, "nodeDetailChars": 46}
+}

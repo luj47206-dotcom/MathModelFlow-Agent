@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stage_status.schema.json",
+  "title": "ModelFlow Stage Status",
+  "description": "全局三阶段宏观状态管理。不重复管理求解细节，不替代任何模块的 manifest 或 workflow_status。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "current_stage",
+    "stage1",
+    "stage2",
+    "stage3",
+    "active_mode",
+    "updated_at"
+  ],
+  "properties": {
+    "current_stage": {
+      "type": "string",
+      "enum": ["stage1", "stage2", "stage3"],
+      "description": "当前所在阶段"
+    },
+    "stage1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "handoff"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["pending", "running", "review", "passed", "blocked", "reopened"],
+          "description": "阶段一状态。handoff_complete 后为 passed"
+        },
+        "handoff": {
+          "type": ["string", "null"],
+          "description": "阶段一→二交接文件路径，如 handoff/stage1_to_stage2.md；未生成时为 null"
+        }
+      }
+    },
+    "stage2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "handoff"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["pending", "running", "review", "passed", "blocked", "reopened"],
+          "description": "阶段二状态。收尾动作完成且人工确认后为 passed"
+        },
+        "handoff": {
+          "type": ["string", "null"],
+          "description": "阶段二→三交接文件路径，正式合同为 handoff/stage2_to_stage3.json；未生成时为 null"
+        }
+      }
+    },
+    "stage3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "handoff"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["pending", "running", "review", "passed", "blocked", "reopened"],
+          "description": "阶段三状态。07 完成且人工审阅通过后为 passed"
+        },
+        "handoff": {
+          "type": ["string", "null"],
+          "description": "阶段三无下游交接；保留字段以备扩展，始终为 null"
+        }
+      }
+    },
+    "active_mode": {
+      "type": "string",
+      "enum": ["undetermined", "baseline", "outcome"],
+      "description": "写作模式。undetermined 仅在阶段二尚未 prepare 时合法（02 初始化默认值）；prepare 时由 solution_basis 唯一推导为 baseline 或 outcome；confirm 只复核不改写"
+    },
+    "reopen_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reopen_id", "target", "accepted_spec_sha256", "recovery_phase"],
+      "properties": {
+        "reopen_id": {"type": "string", "minLength": 1, "description": "跨全局状态与求解状态共享的重开标识"},
+        "target": {"enum": ["analysis", "solve"], "description": "重开目标：analysis=需改模型事实；solve=仅修实现"},
+        "accepted_spec_sha256": {"type": ["string", "null"], "description": "重开时冻结的 analysis/02_求解规格.md 哈希"},
+        "resolved_spec_sha256": {"type": ["string", "null"], "description": "resume-analysis 完成后新冻结的规格哈希"},
+        "recovery_phase": {
+          "enum": ["awaiting_resume", "recovery_running"],
+          "description": "恢复流程阶段。awaiting_resume=已重开待恢复（02 可能正在修订规格）；recovery_running=已进入重算（resume-analysis 或 resume-solve 触发后）"
+        },
+        "reason": {"type": "string", "minLength": 1, "description": "重开原因"},
+        "discovered_by": {"type": "string", "description": "发现 C 类问题的模块"},
+        "opened_at": {"type": "string", "format": "date-time", "description": "重开时间"}
+      }
+    },
+    "stage2_confirmation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confirmed_by", "confirmed_at", "handoff_sha256", "active_mode"],
+      "properties": {
+        "confirmed_by": {"type": "string", "description": "阶段二人工确认人"},
+        "confirmed_at": {"type": "string", "description": "阶段二人工确认时间"},
+        "handoff_sha256": {"type": "string", "description": "确认时交接文件 SHA-256"},
+        "active_mode": {"enum": ["baseline", "outcome"], "description": "确认时的稳定写作模式"}
+      }
+    },
+    "pending_compile_report_sha256": {
+      "type": "string",
+      "description": "stage3-review 时暂存的 post-polish COMPILE_REPORT.json 哈希；stage3-accept 时并入 stage3_finalization"
+    },
+    "pending_pdf_sha256": {
+      "type": "string",
+      "description": "stage3-review 时冻结的 write/main_polished.pdf 哈希；stage3-accept 必须与之逐项一致（防 review 后替换 PDF）"
+    },
+    "pending_final_tex_sha256": {
+      "type": "string",
+      "description": "stage3-review 时冻结的 write/main_polished.tex 哈希；stage3-accept 必须与之逐项一致"
+    },
+    "stage3_finalization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confirmed_by", "confirmed_at", "pdf_sha256", "final_tex_sha256", "compile_report_sha256"],
+      "properties": {
+        "confirmed_by": {"type": "string", "description": "最终交付人工确认人"},
+        "confirmed_at": {"type": "string", "description": "最终交付人工确认时间"},
+        "pdf_sha256": {"type": "string", "description": "最终交付 PDF 的 SHA-256（stage3-review 冻结值）"},
+        "final_tex_sha256": {"type": "string", "description": "最终交付 main_polished.tex 的 SHA-256（stage3-review 冻结值）"},
+        "compile_report_sha256": {"type": "string", "description": "post-polish COMPILE_REPORT.json 哈希"}
+      }
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 时间戳"
+    }
+  }
+}

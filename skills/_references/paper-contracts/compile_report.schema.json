@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "compile_report.schema.json",
+  "title": "Compile Report — 06paper-review pre/post-polish",
+  "description": "06 编译与验收报告。post-polish 模式必须记录输入/输出哈希与逐页视觉复核状态；stage3-review 只接受 mode=post-polish 且 status=passed 的当前报告。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "mode", "status", "generated_by", "generated_at",
+    "source_tex_sha256", "final_tex_sha256", "pdf_sha256", "visual_review_status"
+  ],
+  "if": {"properties": {"status": {"const": "passed"}}},
+  "then": {"properties": {"visual_review_status": {"const": "passed"}, "error_count": {"const": 0}}},
+  "properties": {
+    "schema_version": {"enum": ["1.0", "1.1"]},
+    "mode": {"enum": ["pre-polish", "post-polish"]},
+    "status": {"enum": ["passed", "revision_required", "blocked"], "description": "passed=通过（可含 medium 建议改进项）, revision_required=存在 high 问题待返修, blocked=编译失败、视觉复核未完成或上游证据缺失"},
+    "generated_by": {"const": "06paper-review"},
+    "generated_at": {"type": "string", "minLength": 1},
+    "source_tex_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$", "description": "编译前 write/main.tex 的 SHA-256"},
+    "final_tex_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$", "description": "编译后（可能经 A 类修复）的 main.tex 哈希"},
+    "pdf_sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$", "description": "最终 PDF 的 SHA-256"},
+    "visual_review_status": {"enum": ["not_run", "passed", "failed"], "description": "逐页视觉复核状态"},
+    "technical_fix_log": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "description": "A 类技术修复记录"
+    },
+    "suggestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["issue_type", "location", "description"],
+        "properties": {
+          "issue_type": {"type": "string", "minLength": 1, "description": "medium 类 issue_type，如 thin_section"},
+          "location": {"type": "string", "minLength": 1, "description": "问题位置，如 §2.1 某小节"},
+          "description": {"type": "string", "minLength": 1, "description": "建议内容简述"}
+        }
+      },
+      "description": "medium 建议改进项（不阻塞，不触发 REVISION_REQUEST）"
+    },
+    "error_count": {"type": "integer", "minimum": 0},
+    "warning_count": {"type": "integer", "minimum": 0}
+  }
+}

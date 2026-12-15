@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "charts_manifest.schema.json",
+  "title": "Mathematical Modeling Charts Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "question", "mode", "generated_at", "charts", "tables"],
+  "properties": {
+    "schema_version": {"const": "1.1"},
+    "question": {"oneOf": [{"type": "integer", "minimum": 0}, {"enum": ["GLOBAL", "TEST"]}]},
+    "mode": {"enum": ["baseline", "outcome", "shared"]},
+    "generated_at": {"type": "string", "minLength": 1},
+    "charts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["chart_id", "file", "type", "caption", "argument_role", "core_claim", "evidence_role", "data_source", "width_hint", "naming"],
+        "properties": {
+          "chart_id": {"type": "string", "pattern": "^F(?:0|S|[1-9][0-9]*)_[1-9][0-9]*$"},
+          "file": {"type": "string", "pattern": "^[^/\\\\]+\\.png$"},
+          "type": {"type": "string", "minLength": 1},
+          "caption": {"type": "string", "minLength": 1},
+          "argument_role": {"type": "string", "minLength": 1},
+          "core_claim": {"type": "string", "minLength": 1},
+          "evidence_role": {"enum": ["overview", "comparison", "relationship", "validation", "sensitivity"]},
+          "data_source": {"type": "string", "minLength": 1},
+          "width_hint": {"enum": ["half", "wide", "full"]},
+          "naming": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["subject", "relation", "core_metric", "caption", "file_slug"],
+            "properties": {
+              "subject": {"type": "string", "minLength": 1},
+              "relation": {"type": "string", "minLength": 1},
+              "core_metric": {"type": "string", "minLength": 1},
+              "caption": {"type": "string", "minLength": 1},
+              "file_slug": {"type": "string", "pattern": "^[^/\\\\.]+$"}
+            }
+          }
+        }
+      }
+    },
+    "tables": {"type": "array"}
+  }
+}

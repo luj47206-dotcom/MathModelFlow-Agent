@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://modelflow.local/schemas/mind-spec.schema.json",
+  "title": "ModelFlow mind diagram semantic specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "diagram_id", "mode", "title", "diagram_type", "visual_profile", "relation_pattern", "layout", "regions", "nodes", "edges"],
+  "properties": {
+    "schema_version": {"const": "2.1"},
+    "diagram_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+    "mode": {"enum": ["planning", "outcome"]},
+    "title": {"type": "string", "minLength": 1, "maxLength": 60},
+    "subtitle": {"type": "string", "maxLength": 100, "default": ""},
+    "diagram_type": {
+      "enum": ["overview", "problem_dependency", "solution_evolution", "mechanism_map", "algorithm_flow", "comparison"]
+    },
+    "visual_profile": {"enum": ["paper_modules_v1"]},
+    "relation_pattern": {"enum": ["linear", "branch_merge", "parallel_merge", "feedback_loop", "matrix"]},
+    "evolution_mode": {"enum": ["upgrade_chain", "parallel_compare"]},
+    "evolution_subject": {"enum": ["model", "solver", "mixed"]},
+    "mechanism_mode": {"enum": ["abstraction_chain", "causal_layered"]},
+    "algorithm_mode": {"enum": ["linear_pipeline", "iterative_optimization", "branching_decision"]},
+    "comparison_mode": {"enum": ["parallel_evidence", "criteria_matrix", "tradeoff_decision"]},
+    "layout": {
+      "type": "object", "additionalProperties": false, "required": ["profile"],
+      "properties": {"profile": {"const": "auto"}}
+    },
+    "source_files": {"type": "array", "items": {"type": "string"}, "uniqueItems": true, "default": []},
+    "regions": {
+      "type": "array", "minItems": 2, "maxItems": 6,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "label", "tone", "style"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+          "label": {"type": "string", "minLength": 1, "maxLength": 18},
+          "tone": {"enum": ["blue", "green", "amber", "rose", "gray"], "default": "blue"},
+          "style": {"enum": ["solid", "dashed"], "default": "dashed"}
+        }
+      }
+    },
+    "nodes": {
+      "type": "array", "minItems": 2, "maxItems": 16,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "label", "type", "role", "region", "method", "product"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+          "label": {"type": "string", "minLength": 1, "maxLength": 24},
+          "type": {
+            "enum": [
+              "problem", "model", "input", "task", "evaluation", "output", "limitation", "improvement",
+              "reality", "assumption", "mechanism", "variable", "parameter", "equation", "constraint", "observable",
+              "start", "initialize", "process", "decision", "update", "terminate",
+              "common_basis", "option", "criterion", "evidence", "tradeoff"
+            ]
+          },
+          "role": {
+            "enum": [
+              "input", "model", "optimization", "validation", "output", "baseline", "enhanced", "limitation", "shared",
+              "state", "constraint", "decision", "evidence", "option"
+            ]
+          },
+          "method": {"type": "string", "minLength": 1, "maxLength": 40},
+          "product": {
+            "type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1, "maxLength": 24}
+          },
+          "group": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+          "condition": {"type": "string", "maxLength": 24},
+          "value": {"type": "string", "maxLength": 32},
+          "region": {"type": "string"},
+          "tone": {"enum": ["blue", "green", "amber", "rose", "gray"]}
+        }
+      }
+    },
+    "edges": {
+      "type": "array", "maxItems": 24,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["from", "to"],
+        "properties": {
+          "from": {"type": "string"}, "to": {"type": "string"},
+          "label": {"type": "string", "maxLength": 16, "default": ""},
+          "style": {"enum": ["solid", "dashed"], "default": "solid"},
+          "from_side": {"enum": ["top", "right", "bottom", "left"]},
+          "to_side": {"enum": ["top", "right", "bottom", "left"]},
+          "relation": {
+            "enum": [
+              "sequence", "provides", "depends_on", "improves_to", "evaluates", "compares", "merges", "feedback",
+              "abstracts_to", "determines", "drives", "constrains", "observes", "feeds_back",
+              "branch", "loop", "terminate", "fallback",
+              "supports", "conflicts", "dominates", "trades_off", "selects"
+            ]
+          }
+        }
+      }
+    },
+    "notes": {"type": "array", "items": {"type": "string", "maxLength": 80}, "maxItems": 4, "default": []}
+  }
+}

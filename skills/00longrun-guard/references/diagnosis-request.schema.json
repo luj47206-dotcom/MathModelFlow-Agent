@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "diagnosis-request.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "task_id", "status", "trigger", "reason",
+    "error_class", "exit_code", "requested_at_utc", "evidence_command",
+    "allowed_recommendations", "mutation_allowed", "automatic_recovery_authorized"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "task_id": {"type": "string", "minLength": 1},
+    "status": {"const": "pending_codex_readonly_diagnosis"},
+    "trigger": {"type": "string", "minLength": 1},
+    "reason": {"type": "string", "minLength": 1},
+    "error_class": {"type": ["string", "null"]},
+    "exit_code": {"type": ["integer", "null"]},
+    "requested_at_utc": {"type": "string", "format": "date-time"},
+    "evidence_command": {"const": "Get-LongRunDiagnosticBundle.ps1"},
+    "allowed_recommendations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["resume_recommended", "manual_intervention_required", "observe"]}
+    },
+    "mutation_allowed": {"const": false},
+    "automatic_recovery_authorized": {"const": false}
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "plot_tasks.schema.json",
+  "title": "Mathematical Modeling Plot Tasks",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "mode", "generated_from", "generated_at", "tasks"],
+  "properties": {
+    "schema_version": {"enum": ["1.0", "1.1"]},
+    "mode": {"enum": ["baseline", "outcome"]},
+    "generated_from": {"type": "string", "minLength": 1},
+    "generated_at": {"type": "string", "minLength": 1},
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id",
+          "problem",
+          "data_artifact_id",
+          "data_file",
+          "required_columns",
+          "recommended_chart",
+          "purpose",
+          "argument_role",
+          "comparison_scope",
+          "required",
+          "output_dir",
+          "suggested_file"
+        ],
+        "properties": {
+          "task_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+          "chart_id": {"type": "string", "pattern": "^F(?:0|S|[1-9][0-9]*)_[1-9][0-9]*$"},
+          "problem": {"type": "string", "pattern": "^(Q[1-9][0-9]*|GLOBAL|TEST)$"},
+          "data_artifact_id": {"type": "string", "minLength": 1},
+          "data_file": {"type": "string", "minLength": 1},
+          "required_columns": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "recommended_chart": {"type": "string", "minLength": 1},
+          "purpose": {"type": "string", "minLength": 1},
+          "argument_role": {"type": "string", "minLength": 1},
+          "core_claim": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional one-sentence conclusion this chart must support."
+          },
+          "evidence_role": {
+            "enum": ["overview", "comparison", "relationship", "validation", "sensitivity"],
+            "description": "Optional visual-evidence role for competition-paper figure design."
+          },
+          "data_semantics": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "observation_unit": {"type": "string", "minLength": 1},
+              "structure": {"enum": ["time_series", "grouped_comparison", "paired_comparison", "distribution", "matrix", "spatial", "parameter_scan", "prediction", "residual", "other"]},
+              "x_field": {"type": "string", "minLength": 1},
+              "y_fields": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+              "group_field": {"type": "string", "minLength": 1},
+              "id_field": {"type": "string", "minLength": 1},
+              "uncertainty_field": {"type": "string", "minLength": 1},
+              "comparison_design": {"enum": ["independent", "paired", "aggregate", "none"]}
+            },
+            "description": "Optional observation and comparison semantics supplied by analysis; never infer causal meaning from CSV columns alone."
+          },
+          "panel_plan": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "question"],
+              "properties": {
+                "label": {"type": "string", "pattern": "^[a-z]$"},
+                "question": {"type": "string", "minLength": 1}
+              }
+            },
+            "description": "Optional plan for a multi-panel figure; each panel must answer a different question."
+          },
+          "width_hint": {
+            "enum": ["half", "wide", "full"],
+            "description": "Optional final competition-paper insertion width."
+          },
+          "vector_export": {
+            "type": "boolean",
+            "description": "Optional request for a same-name PDF for a key final figure; false or absent means PNG plus FIG only."
+          },
+          "naming": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["subject", "relation", "core_metric", "caption", "file_slug"],
+            "properties": {
+              "subject": {"type": "string", "minLength": 1},
+              "relation": {"type": "string", "minLength": 1},
+              "core_metric": {"type": "string", "minLength": 1},
+              "caption": {"type": "string", "minLength": 1},
+              "file_slug": {"type": "string", "pattern": "^[^/\\\\.]+$"}
+            },
+            "description": "Semantic figure naming: subject/factor + relation/purpose + core metric. caption is the formal paper caption; file_slug is the concise filename suffix."
+          },
+          "comparison_scope": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"enum": ["baseline", "main", "test", "data"]}
+          },
+          "required": {"type": "boolean"},
+          "output_dir": {"type": "string", "minLength": 1},
+          "suggested_file": {"type": "string", "pattern": "^[^/\\\\]+\\.png$"}
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"schema_version": {"const": "1.1"}}},
+      "then": {
+        "properties": {
+          "tasks": {
+            "items": {
+              "required": ["chart_id", "naming"]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

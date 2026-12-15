@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "selection_handoff.schema.json",
+  "title": "Selection Handoff Contract",
+  "description": "01contest-select 与 02contest-analysis 之间的结构化交接契约。仅在选题人工确认后生成，02 启动时必须校验。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "selection_run_id",
+    "selection_status",
+    "handoff_status",
+    "selected_problem",
+    "human_confirmation",
+    "selection_rationale",
+    "method_ecology",
+    "baseline_direction",
+    "main_direction_candidates",
+    "fallback_direction",
+    "known_risks",
+    "unverified_assumptions",
+    "analysis_mandatory_checks",
+    "rejected_problems"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "selection_run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "选题运行的唯一标识，如 select_YYYYMMDD_001"
+    },
+    "selection_status": {
+      "const": "human_confirmed",
+      "description": "必须是 human_confirmed，其他状态不可交接"
+    },
+    "handoff_status": {
+      "const": "ready",
+      "description": "必须是 ready"
+    },
+    "selected_problem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["problem_id", "problem_title"],
+      "properties": {
+        "problem_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "如 A、B、C"
+        },
+        "problem_title": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "human_confirmation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confirmed", "confirmed_by", "confirmed_at"],
+      "properties": {
+        "confirmed": {
+          "const": true
+        },
+        "confirmed_by": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "确认人列表"
+        },
+        "confirmed_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 时间"
+        }
+      }
+    },
+    "selection_rationale": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "选择该题的理由列表"
+    },
+    "method_ecology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_types", "baseline_feasibility", "homogeneity_risk", "knowledge_queries"],
+      "properties": {
+        "task_types": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": ["预测", "评价", "分类", "优化", "仿真", "聚类", "回归", "降维", "时间序列", "其他"]
+          },
+          "description": "题目涉及的任务类型"
+        },
+        "baseline_feasibility": {
+          "type": "string",
+          "minLength": 1,
+          "description": "基线可行性的简要判断"
+        },
+        "homogeneity_risk": {
+          "type": "string",
+          "minLength": 1,
+          "description": "同质化风险描述（低/中/高 + 说明）"
+        },
+        "knowledge_queries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "建议 02 在知识库中重点检索的主题，如'小样本场景下的预测方法选择'"
+        }
+      }
+    },
+    "baseline_direction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["objective", "route_summary"],
+      "properties": {
+        "objective": {
+          "type": "string",
+          "minLength": 1,
+          "description": "基线的目标描述"
+        },
+        "route_summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "基线路线摘要"
+        }
+      }
+    },
+    "main_direction_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["objective", "route_summary"],
+        "properties": {
+          "objective": {
+            "type": "string",
+            "minLength": 1
+          },
+          "route_summary": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "主方案候选方向列表"
+    },
+    "fallback_direction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trigger", "route_summary"],
+      "properties": {
+        "trigger": {
+          "type": "string",
+          "minLength": 1,
+          "description": "触发兜底方案的条件"
+        },
+        "route_summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "兜底路线摘要"
+        }
+      }
+    },
+    "known_risks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "已知风险列表"
+    },
+    "unverified_assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "尚未验证但会影响决策的假设"
+    },
+    "analysis_mandatory_checks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "02 必须核验的事项列表"
+    },
+    "rejected_problems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["problem_id", "reason"],
+        "properties": {
+          "problem_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "被淘汰的题目及理由"
+    }
+  },
+  "not": {
+    "description": "禁止包含 selected_model 字段——具体模型由 02 选择",
+    "required": ["selected_model"]
+  }
+}

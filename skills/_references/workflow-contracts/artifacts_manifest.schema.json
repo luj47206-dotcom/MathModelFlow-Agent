@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "artifacts_manifest.schema.json",
+  "title": "Mathematical Modeling Artifacts Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "generated_at", "artifacts"],
+  "properties": {
+    "schema_version": {"const": "1.1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "generated_at": {"type": "string", "minLength": 1},
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "kind",
+          "phase",
+          "problem",
+          "path",
+          "sha256",
+          "producer",
+          "source_artifacts",
+          "created_at",
+          "status"
+        ],
+        "properties": {
+          "artifact_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+          "kind": {
+            "enum": [
+              "source_data", "processed_data", "code", "csv", "report",
+              "plot_task", "png", "fig", "pdf", "manifest",
+              "checkpoint", "smoke_test"
+            ]
+          },
+          "phase": {"enum": ["source", "data", "baseline", "main", "test", "plot"]},
+          "problem": {"type": "string", "pattern": "^(Q[1-9][0-9]*|GLOBAL|TEST)$"},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+          "producer": {"type": "string", "minLength": 1},
+          "source_artifacts": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "created_at": {"type": "string", "minLength": 1},
+          "status": {"enum": ["current", "stale", "failed"]},
+          "role": {
+            "enum": ["pipeline", "deliverable"]
+          }
+        }
+      }
+    }
+  }
+}

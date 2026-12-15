@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://modelflow.local/schemas/mind-manifest.schema.json",
+  "title": "ModelFlow mind diagram manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "engine", "mode", "deck", "manual_edit_state", "audit_report", "visual_qa", "diagrams"],
+  "properties": {
+    "schema_version": {"const": "2.1"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "engine": {"const": "artifact-tool-pptx"},
+    "mode": {"enum": ["planning", "outcome"]},
+    "deck": {"type": "string", "pattern": "\\.pptx$"},
+    "manual_edit_state": {"enum": ["generated", "layout_edited", "content_review_required", "content_approved"]},
+    "audit_report": {"type": ["string", "null"]},
+    "visual_qa": {"type": "string", "pattern": "visual_qa\\.json$"},
+    "diagrams": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["diagram_id", "diagram_type", "layout", "caption", "source_json", "slide", "png", "width", "height", "node_count", "region_count"],
+        "properties": {
+          "diagram_id": {"type": "string"},
+          "diagram_type": {"enum": ["overview", "problem_dependency", "solution_evolution", "mechanism_map", "algorithm_flow", "comparison"]},
+          "evolution_mode": {"enum": ["upgrade_chain", "parallel_compare"]},
+          "evolution_subject": {"enum": ["model", "solver", "mixed"]},
+          "mechanism_mode": {"enum": ["abstraction_chain", "causal_layered"]},
+          "algorithm_mode": {"enum": ["linear_pipeline", "iterative_optimization", "branching_decision"]},
+          "comparison_mode": {"enum": ["parallel_evidence", "criteria_matrix", "tradeoff_decision"]},
+          "visual_profile": {"enum": ["paper_modules_v1"]},
+          "layout": {"type": "string", "minLength": 1},
+          "caption": {"type": "string", "minLength": 1, "maxLength": 80},
+          "source_json": {"type": "string", "pattern": "\\.mind\\.json$"},
+          "slide": {"type": "integer", "minimum": 1},
+          "png": {"type": "string", "pattern": "\\.png$"},
+          "width": {"const": 2560}, "height": {"const": 1440},
+          "node_count": {"type": "integer", "minimum": 2},
+          "region_count": {"type": "integer", "minimum": 0}
+        }
+      }
+    }
+  }
+}

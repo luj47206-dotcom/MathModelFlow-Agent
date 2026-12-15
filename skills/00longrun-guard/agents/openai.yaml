@@ -1,0 +1,4 @@
+interface:
+  display_name: "00LongRun-Guard"
+  short_description: "监控长任务，优先有界并行，并对未知故障执行只读诊断"
+  default_prompt: "Use $00longrun-guard to run this safely parallelizable long task with bounded parallelism and read-only failure diagnosis."

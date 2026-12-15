@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "revision_request.schema.json",
+  "title": "Revision Request — 06paper-review → 05paper-write",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "status", "target_skill",
+    "round", "generated_by", "generated_at", "issues"
+  ],
+  "properties": {
+    "schema_version": {"enum": ["1.0", "1.1"]},
+    "status": {
+      "enum": ["passed", "revision_required", "blocked"],
+      "description": "passed=无需返修, revision_required=需要05修订, blocked=上游证据缺失需返回03/04"
+    },
+    "target_skill": {
+      "const": "05paper-write",
+      "description": "返修目标模块"
+    },
+    "round": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3,
+      "description": "当前往返轮次，第3次后停止自动循环"
+    },
+    "generated_by": {
+      "const": "06paper-review",
+      "description": "生成此返修请求的模块"
+    },
+    "generated_at": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ISO-8601 时间戳"
+    },
+    "issues": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "issue_id", "type", "severity",
+          "file", "location", "description",
+          "required_action", "allowed_scope"
+        ],
+        "properties": {
+          "issue_id": {
+            "type": "string",
+            "pattern": "^WR-[0-9]{3}$",
+            "description": "唯一问题编号，格式 WR-001"
+          },
+          "type": {
+            "enum": [
+              "missing_figure_interpretation",
+              "thin_section",
+              "missing_formula_context",
+              "abstract_mismatch",
+              "generic_content",
+              "claim_evidence_gap",
+              "missing_transition",
+              "result_laundry_list",
+              "template_placeholder",
+              "forbidden_bullet_points",
+              "forbidden_bold",
+              "mathematical_expression_coverage_gap",
+              "broken_derivation_chain",
+              "body_appendix_dependency",
+              "inline_key_formula",
+              "nonstandard_image_width",
+              "missing_direct_answer",
+              "overclaim_statement",
+              "assumption_without_evidence"
+            ],
+            "description": "问题类型（19 类：8 类基础 + 8 类 1.1 新增 + 3 类 1.2 新增）"
+          },
+          "severity": {
+            "enum": ["high", "medium", "low"],
+            "description": "high=阻塞0607, medium=建议修复, low=可忽略"
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "description": "问题所在文件路径，相对于 write/"
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "description": "问题位置描述，如'图3后''§2.1第3段'"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "description": "问题具体描述"
+          },
+          "required_action": {
+            "type": "string",
+            "minLength": 1,
+            "description": "要求05执行的具体修复动作"
+          },
+          "allowed_scope": {
+            "type": "string",
+            "minLength": 1,
+            "description": "允许修改的范围，如'仅修改§2.1第2-4段'"
+          }
+        }
+      }
+    }
+  }
+}

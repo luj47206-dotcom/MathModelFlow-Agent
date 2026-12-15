@@ -1,0 +1,4 @@
+interface:
+  display_name: "04mind-plot 可编辑思路图"
+  short_description: "生成数学建模解题思路的原生可编辑 PPTX 与论文 PNG"
+  default_prompt: "请根据当前项目的权威分析和求解材料，区分规划与实际流程，选择合适结构生成可编辑 PPTX 思路图及论文 PNG，并完成语义和视觉校验。"

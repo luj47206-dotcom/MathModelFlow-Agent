@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workflow_status.schema.json",
+  "title": "Mathematical Modeling Workflow Status",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "selected_problem",
+    "stage",
+    "questions",
+    "input_hashes",
+    "last_decision",
+    "blockers",
+    "transition_history",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {"enum": ["1.1", "1.2"]},
+    "run_id": {"type": "string", "minLength": 1},
+    "selected_problem": {"type": "string", "minLength": 1},
+    "stage": {
+      "enum": [
+        "ready",
+        "data_running",
+        "baseline_running",
+        "baseline_review",
+        "main_running",
+        "main_review",
+        "solve_complete",
+        "paused",
+        "reopened"
+      ]
+    },
+    "questions": {
+      "type": "object",
+      "minProperties": 1,
+      "patternProperties": {
+        "^Q[1-9][0-9]*$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["baseline", "main"],
+          "properties": {
+            "baseline": {"enum": ["pending", "running", "passed", "failed", "stale"]},
+            "main": {"enum": ["pending", "running", "passed", "failed", "stale"]},
+            "tests": {"enum": ["pending", "running", "passed", "failed", "stale"]}
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "input_hashes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[A-Fa-f0-9]{64}$"
+      }
+    },
+    "last_decision": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "label_zh", "at"],
+          "properties": {
+            "code": {"type": "string", "minLength": 1},
+            "label_zh": {"type": "string", "minLength": 1},
+            "at": {"type": "string", "minLength": 1}
+          }
+        }
+      ]
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {"type": "string", "minLength": 1},
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "message"],
+            "properties": {
+              "code": {"type": "string", "minLength": 1},
+              "message": {"type": "string", "minLength": 1},
+              "problem": {"type": ["string", "null"]},
+              "created_at": {"type": ["string", "null"]}
+            }
+          }
+        ]
+      }
+    },
+    "transition_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "at"],
+        "properties": {
+          "from": {
+            "enum": [
+              "ready", "data_running", "baseline_running", "baseline_review",
+              "main_running", "main_review", "solve_complete", "paused", "reopened"
+            ]
+          },
+          "to": {
+            "enum": [
+              "ready", "data_running", "baseline_running", "baseline_review",
+              "main_running", "main_review", "solve_complete", "paused", "reopened"
+            ]
+          },
+          "decision": {"oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["code", "label_zh", "at"],
+              "properties": {
+                "code": {"type": "string", "minLength": 1},
+                "label_zh": {"type": "string", "minLength": 1},
+                "at": {"type": "string", "minLength": 1},
+                "confirmed_by": {"type": "string"},
+                "confirmed_at": {"type": "string"}
+              }
+            }
+          ]},
+          "at": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "updated_at": {"type": "string", "minLength": 1},
+    "solution_basis": {
+      "enum": ["full_main", "baseline_refined", "baseline_only", null]
+    },
+    "decision_domain_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "audit_passed": {"type": "boolean"},
+        "audit_performed_at": {"type": "string"},
+        "fixed_by_inheritance": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "reopened_for_main": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "violations": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "optimality_classification": {
+      "enum": [
+        "global_optimum",
+        "gap_bounded",
+        "multi_start_best",
+        "single_run_best",
+        "local_refinement",
+        null
+      ]
+    },
+    "reopen_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reopen_id"],
+      "properties": {
+        "reopen_id": {"type": "string", "minLength": 1, "description": "与全局 stage_status.reopen_context 共享的重开标识（target/recovery_phase 由全局侧持有）"}
+      }
+    },
+    "smoke_test": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "passed": {"type": "boolean"},
+        "artifact_id": {"type": "string"},
+        "performed_at": {"type": "string"},
+        "failed_checks": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "initialization_runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["init_type", "run_count"],
+        "properties": {
+          "init_type": {
+            "enum": ["independent_random", "structured", "baseline_seed"]
+          },
+          "run_count": {"type": "integer", "minimum": 1},
+          "best_objective": {"type": "number"}
+        }
+      }
+    }
+  }
+}
