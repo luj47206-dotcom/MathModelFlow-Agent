@@ -1,0 +1,13 @@
+\clearpage
+\section{模型评价}
+\subsection{优点}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item 用电池内部电量变化统一表示充放方向，既能用线性规划求解，也能从合约和实测量逐格核对能量去向。
+\item 按整日保留历史误差次序，能反映连续欠购对后续可放电量的影响。实时控制只使用当前余缺与已有储电量。
+\item 分开记录零点计划、合约修订和紧急补购，便于判断节费来自调整权限、后续预报还是两者以外的策略变化。
+\end{enumerate}
+\subsection{局限与改进}
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item 七条近期误差路径难以覆盖罕见的连续阴雨和异常负荷。获得多年度数据后，可按季节留出完整年份检验高费用日的支付风险。
+\item 固定效率且不计寿命损耗可能高估频繁充放的收益。取得运行记录后，可按温度和放电深度估算循环成本，再比较净收益。
+\end{enumerate}

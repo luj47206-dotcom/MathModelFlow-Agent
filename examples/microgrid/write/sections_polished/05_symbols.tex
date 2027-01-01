@@ -1,0 +1,19 @@
+\subsection{主要符号}
+\begin{longtable}{p{.19\linewidth}p{.58\linewidth}p{.12\linewidth}}
+\caption{调度模型中的变量和参数}\label{tab:symbol}\\
+\toprule 符号 & 符号说明 & 单位\\ \midrule\endfirsthead
+\toprule 符号 & 符号说明 & 单位\\ \midrule\endhead
+\bottomrule
+\endfoot
+$d,t,k$ & 计划日序号、格序号和发布批次序号 & 无量纲\\
+$L_t,P_t$ & 负载功率、光伏功率 & kW\\
+$n_t,\hat n_t$ & 实际和预测净需求电量 & kWh\\
+$p_t,\hat p_t$ & 交易实价与规划用价 & 元/kWh\\
+$g_t,a_t$ & 零点计划量、最新生效合约量 & kWh\\
+$E_t,u_t$ & 格末储电量、电池内部电量增量 & kWh\\
+$c_t,b_t$ & 交流侧充入量、向负载释放量 & kWh\\
+$e_t,w_t$ & 紧急购电量、未用电量 & kWh\\
+$H,\eta$ & 单格交流侧电量上限、单向效率 & kWh，1\\
+$W,s$ & 历史窗口长度、误差情景序号 & 日，1\\
+$J_X$ & 策略 $X$ 的实际总费用 & 元\\
+\end{longtable}

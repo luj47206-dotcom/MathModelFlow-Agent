@@ -1,0 +1,2 @@
+policy,plan_date,plan_kwh,contract_kwh,charge_kwh,discharge_kwh,emergency_kwh,spill_kwh,pv_curtail_kwh,paid_unused_kwh,plan_yuan,adjust_delta_yuan,emergency_yuan,total_yuan,start_kwh,end_kwh,contract_yuan,corrected_yuan,mae_net_kwh,mae_price,limited_rate,touch_rate
+Q1,2025-01-01,56729.08539708607,56729.08539708607,6247.962966560409,5060.850002913931,0.0,1.0626218482912009e-07,1.0626116164758059e-07,1.0231815394945443e-12,41324.767400109886,0.0,0.0,41324.767400109886,6000.0,6000.0,41324.767400109886,41324.767400109886,0.0,0.0,0.0,0.19444444444444445

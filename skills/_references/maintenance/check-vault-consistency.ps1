@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$VaultRoot = $env:VAULT_ROOT,
     [string]$ReferenceRoot = (Join-Path $PSScriptRoot '..\selection'),
     [string]$AnalysisSkill = (Join-Path $PSScriptRoot '..\..\02contest-analysis\SKILL.md')
@@ -8,7 +8,13 @@ if ([string]::IsNullOrWhiteSpace($VaultRoot)) {
     Write-Output 'SKIP: VAULT_ROOT is unset'
     return
 }
+if ($VaultRoot -ceq '@bundled') { $VaultRoot = Join-Path $PSScriptRoot '..\vault\knowledge' }
 if (-not (Test-Path -LiteralPath $VaultRoot -PathType Container)) { throw 'Invalid VaultRoot' }
+if (Test-Path -LiteralPath (Join-Path $VaultRoot '00-总导航\组件索引.tsv') -PathType Leaf) {
+    & python -B (Join-Path $PSScriptRoot '..\vault\vault_search.py') --root $VaultRoot --check
+    if ($LASTEXITCODE -ne 0) { throw 'Vault index check failed' }
+    return
+}
 
 $failures = [System.Collections.Generic.List[string]]::new()
 

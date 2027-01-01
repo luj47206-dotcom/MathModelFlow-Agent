@@ -1,0 +1,21 @@
+\clearpage
+\appendix
+\section*{附录\quad 支撑材料与复算程序}\setcounter{section}{1}\setcounter{subsection}{0}
+支撑材料中，results 目录的 result1.xlsx、result2.xlsx、result3.xlsx、result4-2.xlsx 和 result4-3.xlsx 依次给出重复日、固定价日前、固定价滚动、波动价日前和波动价滚动的完整结果。checks 目录提供检验数据。使用说明及人工智能工具使用说明列于压缩包根目录。
+
+\begingroup\emergencystretch=3em 在解压目录运行 \texttt{python code/run.py}，其后依次给出原题附件文件夹路径和 \texttt{--base}，即可复算主方案、对照基线和五份工作簿。程序先用一月数据选参，二月起各策略独立传递状态。随后运行 \texttt{python code/stress.py} 可复核误差幅度和光伏偏差试验。以下为四问计算与填表的完整源程序。
+\par\endgroup
+\setstretch{1.04}
+\lstset{language=Python,basicstyle=\ttfamily\fontsize{8.5}{10.6}\selectfont,numberstyle=\tiny,breaklines=true,columns=fullflexible,showstringspaces=false}
+\subsection{输出路径}
+\lstinputlisting{../support/code/flow.py}
+\subsection{读取附件与统一时标}
+\lstinputlisting{../support/code/prepare.py}
+\subsection{单情景与重复日求解}
+\lstinputlisting{../support/code/dispatch.py}
+\subsection{多情景计划与实测执行}
+\lstinputlisting{../support/code/main_dispatch.py}
+\subsection{参数选择、回放与结果填表}
+\lstinputlisting{../support/code/run.py}
+\subsection{全期预报扰动试验}
+\lstinputlisting{../support/code/stress.py}

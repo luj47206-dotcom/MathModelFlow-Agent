@@ -61,7 +61,8 @@ _references/
 
 | 文件 | 内容 | 主要使用方 |
 |---|---|---|
-| `vault-knowledge-guide.md` | Obsidian vault 知识库扫描指南：路径、五道防重复闸门、四层扫描策略、题型映射表 | 01contest-select, 02contest-analysis, 05paper-write |
+| `vault-knowledge-guide.md` | 本地知识库路径、五道防重复闸门、四层扫描与人工确认 | 01contest-select, 02contest-analysis, 05paper-write |
+| `vault/vault_search.py` | 离线检索、分轮复查与索引自检，详见[检索指南](vault/vault-knowledge-guide.md) | 00doctor, 01contest-select, 02contest-analysis, 05paper-write |
 
 ## maintenance/ — 维护脚本
 

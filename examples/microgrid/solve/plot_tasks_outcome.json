@@ -1,0 +1,989 @@
+{
+  "schema_version": "1.1",
+  "mode": "outcome",
+  "generated_from": "solve/02_主方案验收摘要.md",
+  "generated_at": "2026-12-26T19:36:06+08:00",
+  "tasks": [
+    {
+      "task_id": "MAIN_F1_1",
+      "chart_id": "F1_1",
+      "problem": "Q1",
+      "data_artifact_id": "T1_1_slots",
+      "data_file": "solve/q1/outcome/T1_1_slots.csv",
+      "required_columns": [
+        "slot",
+        "load_kw",
+        "pv_kw",
+        "plan_kwh"
+      ],
+      "recommended_chart": "分时曲线",
+      "purpose": "负载和光伏功率折算为每格电量后，核对外购量的时段分布。",
+      "argument_role": "重复日供需与购电量",
+      "core_claim": "负载和光伏功率折算为每格电量后，核对外购量的时段分布。",
+      "evidence_role": "overview",
+      "comparison_scope": [
+        "main"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/q1",
+      "suggested_file": "F1_1_供需与购电量.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "重复日供需",
+        "relation": "与",
+        "core_metric": "购电量",
+        "caption": "重复日供需与购电量",
+        "file_slug": "供需与购电量"
+      },
+      "data_semantics": {
+        "observation_unit": "十分钟",
+        "structure": "time_series",
+        "x_field": "slot",
+        "y_fields": [
+          "load_kw",
+          "pv_kw",
+          "plan_kwh"
+        ],
+        "comparison_design": "none"
+      }
+    },
+    {
+      "task_id": "MAIN_F1_2",
+      "chart_id": "F1_2",
+      "problem": "Q1",
+      "data_artifact_id": "T1_1_slots",
+      "data_file": "solve/q1/outcome/T1_1_slots.csv",
+      "required_columns": [
+        "slot",
+        "charge_kwh",
+        "discharge_kwh",
+        "soc_out_kwh"
+      ],
+      "recommended_chart": "时序轨迹",
+      "purpose": "按第 144 格再接第 1 至 143 格的自然日顺序，核对全时段储能转移和日末回归。",
+      "argument_role": "充放电与储电量",
+      "core_claim": "按第 144 格再接第 1 至 143 格的自然日顺序，核对全时段储能转移和日末回归。",
+      "evidence_role": "validation",
+      "comparison_scope": [
+        "main"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/q1",
+      "suggested_file": "F1_2_储能轨迹.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "充放电",
+        "relation": "与",
+        "core_metric": "储电量",
+        "caption": "充放电与储电量",
+        "file_slug": "储能轨迹"
+      },
+      "data_semantics": {
+        "observation_unit": "十分钟",
+        "structure": "time_series",
+        "x_field": "slot",
+        "y_fields": [
+          "charge_kwh",
+          "discharge_kwh",
+          "soc_out_kwh"
+        ],
+        "comparison_design": "none"
+      }
+    },
+    {
+      "task_id": "MAIN_F2_1",
+      "chart_id": "F2_1",
+      "problem": "Q2",
+      "data_artifact_id": "T2_2_daily",
+      "data_file": "solve/q2/outcome/T2_2_daily.csv",
+      "required_columns": [
+        "plan_date",
+        "plan_yuan",
+        "emergency_yuan",
+        "total_yuan"
+      ],
+      "recommended_chart": "堆叠时序",
+      "purpose": "按日区分计划与紧急费用，核对支出集中的月份。",
+      "argument_role": "固定价购电的每日费用构成",
+      "core_claim": "按日区分计划与紧急费用，核对支出集中的月份。",
+      "evidence_role": "overview",
+      "comparison_scope": [
+        "main"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/q2",
+      "suggested_file": "F2_1_日费用构成.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "固定价购电",
+        "relation": "的",
+        "core_metric": "每日费用构成",
+        "caption": "固定价购电的每日费用构成",
+        "file_slug": "日费用构成"
+      },
+      "data_semantics": {
+        "observation_unit": "计划日",
+        "structure": "time_series",
+        "x_field": "plan_date",
+        "y_fields": [
+          "plan_yuan",
+          "emergency_yuan",
+          "total_yuan"
+        ],
+        "comparison_design": "none"
+      }
+    },
+    {
+      "task_id": "MAIN_F2_2",
+      "chart_id": "F2_2",
+      "problem": "Q2",
+      "data_artifact_id": "T2_1_slots",
+      "data_file": "solve/q2/outcome/T2_1_slots.csv",
+      "required_columns": [
+        "start",
+        "net_hat_kwh",
+        "load_kw",
+        "pv_kw",
+        "emergency_kwh"
+      ],
+      "recommended_chart": "时间序列",
+      "purpose": "在指定日期用实际净需求减预测，定位触发紧急补购的时段。",
+      "argument_role": "指定日净需求偏差与紧急购电量",
+      "core_claim": "在指定日期用实际净需求减预测，定位触发紧急补购的时段。",
+      "evidence_role": "relationship",
+      "comparison_scope": [
+        "main"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/q2",
+      "suggested_file": "F2_2_净需求与紧急量.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "指定日净需求偏差",
+        "relation": "与",
+        "core_metric": "紧急购电量",
+        "caption": "指定日净需求偏差与紧急购电量",
+        "file_slug": "净需求与紧急量"
+      },
+      "data_semantics": {
+        "observation_unit": "十分钟",
+        "structure": "time_series",
+        "x_field": "start",
+        "y_fields": [
+          "net_hat_kwh",
+          "load_kw",
+          "pv_kw",
+          "emergency_kwh"
+        ],
+        "comparison_design": "none"
+      }
+    },
+    {
+      "task_id": "MAIN_F3_1",
+      "chart_id": "F3_1",
+      "problem": "Q3",
+      "data_artifact_id": "T3_7_value",
+      "data_file": "solve/q3/outcome/T3_7_value.csv",
+      "required_columns": [
+        "plan_date",
+        "BD_total_yuan",
+        "CD_total_yuan"
+      ],
+      "recommended_chart": "累计差额曲线",
+      "purpose": "区分日内整体收益和仅更新光伏信息的收益，正值代表节费。",
+      "argument_role": "固定价日内调整与新增预报节费额",
+      "core_claim": "区分日内整体收益和仅更新光伏信息的收益，正值代表节费。",
+      "evidence_role": "comparison",
+      "comparison_scope": [
+        "main"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/q3",
+      "suggested_file": "F3_1_固定价调整收益.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "固定价日内调整",
+        "relation": "与",
+        "core_metric": "新增预报节费额",
+        "caption": "固定价日内调整与新增预报节费额",
+        "file_slug": "固定价调整收益"
+      },
+      "data_semantics": {
+        "observation_unit": "配对日",
+        "structure": "paired_comparison",
+        "x_field": "plan_date",
+        "y_fields": [
+          "BD_total_yuan",
+          "CD_total_yuan"
+        ],
+        "comparison_design": "paired",
+        "id_field": "plan_date"
+      }
+    },
+    {
+      "task_id": "MAIN_F3_2",
+      "chart_id": "F3_2",
+      "problem": "Q3",
+      "data_artifact_id": "T3_7_value",
+      "data_file": "solve/q3/outcome/T3_7_value.csv",
+      "required_columns": [
+        "plan_date",
+        "C_mae_pv_kw",
+        "D_mae_pv_kw",
+        "CD_total_yuan"
+      ],
+      "recommended_chart": "散点",
+      "purpose": "按日同时比较光伏绝对误差改善和费用差，定位方向相反的记录。",
+      "argument_role": "预报精度变化与日费用差",
+      "core_claim": "按日同时比较光伏绝对误差改善和费用差，定位方向相反的记录。",
+      "evidence_role": "relationship",
+      "comparison_scope": [
+        "main"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/q3",
+      "suggested_file": "F3_2_精度与费用.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "预报精度变化",
+        "relation": "与",
+        "core_metric": "日费用差",
+        "caption": "预报精度变化与日费用差",
+        "file_slug": "精度与费用"
+      },
+      "data_semantics": {
+        "observation_unit": "配对日",
+        "structure": "time_series",
+        "x_field": "plan_date",
+        "y_fields": [
+          "C_mae_pv_kw",
+          "D_mae_pv_kw",
+          "CD_total_yuan"
+        ],
+        "comparison_design": "none"
+      }
+    },
+    {
+      "task_id": "MAIN_F4_1",
+      "chart_id": "F4_1",
+      "problem": "Q4",
+      "data_artifact_id": "T4_7_value",
+      "data_file": "solve/q4/outcome/T4_7_value.csv",
+      "required_columns": [
+        "plan_date",
+        "A_total_yuan",
+        "B_total_yuan",
+        "C_total_yuan",
+        "D_total_yuan"
+      ],
+      "recommended_chart": "分组对照",
+      "purpose": "在相同价格环境下按月汇总四条策略账单，分清交付策略与修订对照。",
+      "argument_role": "波动价购电策略的分月总费用",
+      "core_claim": "在相同价格环境下按月汇总四条策略账单，分清交付策略与修订对照。",
+      "evidence_role": "comparison",
+      "comparison_scope": [
+        "main"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/q4",
+      "suggested_file": "F4_1_波动价策略成本.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "波动价购电策略",
+        "relation": "的",
+        "core_metric": "分月总费用",
+        "caption": "波动价购电策略的分月总费用",
+        "file_slug": "波动价策略成本"
+      },
+      "data_semantics": {
+        "observation_unit": "配对日",
+        "structure": "paired_comparison",
+        "x_field": "plan_date",
+        "y_fields": [
+          "A_total_yuan",
+          "B_total_yuan",
+          "C_total_yuan",
+          "D_total_yuan"
+        ],
+        "comparison_design": "paired",
+        "id_field": "plan_date"
+      }
+    },
+    {
+      "task_id": "MAIN_F4_2",
+      "chart_id": "F4_2",
+      "problem": "Q4",
+      "data_artifact_id": "T4_7_value",
+      "data_file": "solve/q4/outcome/T4_7_value.csv",
+      "required_columns": [
+        "plan_date",
+        "fixed_CD_yuan",
+        "CD_total_yuan"
+      ],
+      "recommended_chart": "累计差额曲线",
+      "purpose": "对照同日的 C 减 D，判断价格环境是否改变增益方向。",
+      "argument_role": "两种电价下的新增预报净收益",
+      "core_claim": "对照同日的 C 减 D，判断价格环境是否改变增益方向。",
+      "evidence_role": "comparison",
+      "comparison_scope": [
+        "main"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/q4",
+      "suggested_file": "F4_2_跨电价增益.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "两种电价",
+        "relation": "下的",
+        "core_metric": "新增预报净收益",
+        "caption": "两种电价下的新增预报净收益",
+        "file_slug": "跨电价增益"
+      },
+      "data_semantics": {
+        "observation_unit": "配对日",
+        "structure": "paired_comparison",
+        "x_field": "plan_date",
+        "y_fields": [
+          "fixed_CD_yuan",
+          "CD_total_yuan"
+        ],
+        "comparison_design": "paired",
+        "id_field": "plan_date"
+      }
+    },
+    {
+      "task_id": "MAIN_F1_3",
+      "chart_id": "F1_3",
+      "problem": "Q1",
+      "data_artifact_id": "TS_8_q1_shift",
+      "data_file": "solve/test/outcome/TS_8_q1_shift.csv",
+      "required_columns": [
+        "slot",
+        "baseline_kwh",
+        "plan_kwh",
+        "price",
+        "saving_yuan"
+      ],
+      "recommended_chart": "配对点图",
+      "purpose": "比较同一重复日开放外购充电前后的购电分布和节费。",
+      "argument_role": "外购充电开放前后的分时购电量",
+      "core_claim": "比较同一重复日开放外购充电前后的购电分布和节费。",
+      "evidence_role": "comparison",
+      "comparison_scope": [
+        "baseline",
+        "main",
+        "test"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/q1",
+      "suggested_file": "F1_3_充电权限与购电量.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "外购充电",
+        "relation": "开放前后的",
+        "core_metric": "分时购电量",
+        "caption": "外购充电开放前后的分时购电量",
+        "file_slug": "充电权限与购电量"
+      },
+      "data_semantics": {
+        "observation_unit": "十分钟",
+        "structure": "paired_comparison",
+        "x_field": "slot",
+        "y_fields": [
+          "baseline_kwh",
+          "plan_kwh"
+        ],
+        "comparison_design": "paired",
+        "id_field": "slot"
+      }
+    },
+    {
+      "task_id": "MAIN_F2_3",
+      "chart_id": "F2_3",
+      "problem": "Q2",
+      "data_artifact_id": "TS_9_paired",
+      "data_file": "solve/test/outcome/TS_9_paired.csv",
+      "required_columns": [
+        "plan_date",
+        "baseline_yuan",
+        "main_yuan",
+        "question",
+        "base_policy",
+        "main_policy"
+      ],
+      "recommended_chart": "配对点图",
+      "purpose": "只取问题 2 的基线 A 与主方案 A，按同日比较含紧急购电费的实付金额。",
+      "argument_role": "固定价日前计划下的日费用变化",
+      "core_claim": "只取问题 2 的基线 A 与主方案 A，按同日比较含紧急购电费的实付金额。",
+      "evidence_role": "comparison",
+      "comparison_scope": [
+        "baseline",
+        "main",
+        "test"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/q2",
+      "suggested_file": "F2_3_方案日费用.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "固定价日前计划",
+        "relation": "下的",
+        "core_metric": "日费用变化",
+        "caption": "固定价日前计划下的日费用变化",
+        "file_slug": "方案日费用"
+      },
+      "data_semantics": {
+        "observation_unit": "配对日",
+        "structure": "paired_comparison",
+        "x_field": "plan_date",
+        "y_fields": [
+          "baseline_yuan",
+          "main_yuan"
+        ],
+        "comparison_design": "paired",
+        "id_field": "plan_date"
+      }
+    },
+    {
+      "task_id": "MAIN_F3_3",
+      "chart_id": "F3_3",
+      "problem": "Q3",
+      "data_artifact_id": "TS_9_paired",
+      "data_file": "solve/test/outcome/TS_9_paired.csv",
+      "required_columns": [
+        "plan_date",
+        "baseline_yuan",
+        "main_yuan",
+        "question",
+        "base_policy",
+        "main_policy"
+      ],
+      "recommended_chart": "配对点图",
+      "purpose": "只取问题 3 的基线 B 与主方案 D，按同日比较含紧急购电费的实付金额。",
+      "argument_role": "固定价日内调整下的日费用变化",
+      "core_claim": "只取问题 3 的基线 B 与主方案 D，按同日比较含紧急购电费的实付金额。",
+      "evidence_role": "comparison",
+      "comparison_scope": [
+        "baseline",
+        "main",
+        "test"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/q3",
+      "suggested_file": "F3_3_方案日费用.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "固定价日内调整",
+        "relation": "下的",
+        "core_metric": "日费用变化",
+        "caption": "固定价日内调整下的日费用变化",
+        "file_slug": "方案日费用"
+      },
+      "data_semantics": {
+        "observation_unit": "配对日",
+        "structure": "paired_comparison",
+        "x_field": "plan_date",
+        "y_fields": [
+          "baseline_yuan",
+          "main_yuan"
+        ],
+        "comparison_design": "paired",
+        "id_field": "plan_date"
+      }
+    },
+    {
+      "task_id": "MAIN_F4_3",
+      "chart_id": "F4_3",
+      "problem": "Q4",
+      "data_artifact_id": "TS_9_paired",
+      "data_file": "solve/test/outcome/TS_9_paired.csv",
+      "required_columns": [
+        "plan_date",
+        "baseline_yuan",
+        "main_yuan",
+        "question",
+        "base_policy",
+        "main_policy"
+      ],
+      "recommended_chart": "配对点图",
+      "purpose": "只取问题 4 的基线 B 与主方案 D，按同日比较含紧急购电费的实付金额。",
+      "argument_role": "波动价日内调整下的日费用变化",
+      "core_claim": "只取问题 4 的基线 B 与主方案 D，按同日比较含紧急购电费的实付金额。",
+      "evidence_role": "comparison",
+      "comparison_scope": [
+        "baseline",
+        "main",
+        "test"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/q4",
+      "suggested_file": "F4_3_方案日费用.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "波动价日内调整",
+        "relation": "下的",
+        "core_metric": "日费用变化",
+        "caption": "波动价日内调整下的日费用变化",
+        "file_slug": "方案日费用"
+      },
+      "data_semantics": {
+        "observation_unit": "配对日",
+        "structure": "paired_comparison",
+        "x_field": "plan_date",
+        "y_fields": [
+          "baseline_yuan",
+          "main_yuan"
+        ],
+        "comparison_design": "paired",
+        "id_field": "plan_date"
+      }
+    },
+    {
+      "task_id": "MAIN_FS_1",
+      "chart_id": "FS_1",
+      "problem": "TEST",
+      "data_artifact_id": "TS_7_stress_main",
+      "data_file": "solve/test/outcome/TS_7_stress_main.csv",
+      "required_columns": [
+        "case",
+        "change_pct",
+        "question",
+        "policy",
+        "date"
+      ],
+      "recommended_chart": "分组点图",
+      "purpose": "分问题和分支比较同起点压力回放的费用变化，完美信息单列。",
+      "argument_role": "预测和边界假设对总费用的影响",
+      "core_claim": "分问题和分支比较同起点压力回放的费用变化，完美信息单列。",
+      "evidence_role": "sensitivity",
+      "comparison_scope": [
+        "main",
+        "test"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/test",
+      "suggested_file": "FS_1_费用敏感性.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "预测和边界假设",
+        "relation": "对",
+        "core_metric": "总费用的影响",
+        "caption": "预测和边界假设对总费用的影响",
+        "file_slug": "费用敏感性"
+      },
+      "data_semantics": {
+        "observation_unit": "情景日",
+        "structure": "grouped_comparison",
+        "x_field": "case",
+        "y_fields": [
+          "change_pct"
+        ],
+        "comparison_design": "aggregate"
+      }
+    },
+    {
+      "task_id": "MAIN_FS_2",
+      "chart_id": "FS_2",
+      "problem": "TEST",
+      "data_artifact_id": "TS_10_feasibility",
+      "data_file": "solve/test/outcome/TS_10_feasibility.csv",
+      "required_columns": [
+        "policy",
+        "max_balance",
+        "max_soc",
+        "question"
+      ],
+      "recommended_chart": "分组点图",
+      "purpose": "区分问题和分支，与 1e-6 kWh 的硬约束容差比较。",
+      "argument_role": "各执行分支的能量平衡残差",
+      "core_claim": "区分问题和分支，与 1e-6 kWh 的硬约束容差比较。",
+      "evidence_role": "validation",
+      "comparison_scope": [
+        "main",
+        "test"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/test",
+      "suggested_file": "FS_2_能量残差.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "各执行分支",
+        "relation": "的",
+        "core_metric": "能量平衡残差",
+        "caption": "各执行分支的能量平衡残差",
+        "file_slug": "能量残差"
+      },
+      "data_semantics": {
+        "observation_unit": "执行分支",
+        "structure": "grouped_comparison",
+        "x_field": "policy",
+        "y_fields": [
+          "max_balance",
+          "max_soc"
+        ],
+        "comparison_design": "aggregate"
+      }
+    },
+    {
+      "task_id": "MAIN_FS_3",
+      "chart_id": "FS_3",
+      "problem": "TEST",
+      "data_artifact_id": "TS_23_stress_annual",
+      "data_file": "solve/test/outcome/TS_23_stress_annual.csv",
+      "required_columns": [
+        "shift_pct",
+        "ctrl_saving",
+        "ctrl_adjusted",
+        "question"
+      ],
+      "recommended_chart": "分组点图",
+      "purpose": "仅取第 3、4 问，按问题对照偏移前后 C−D 的符号及末态校正。离散点不代表临界值。",
+      "argument_role": "日内光伏预报偏差对新增预报节费的影响",
+      "core_claim": "仅取第 3、4 问，按问题对照偏移前后 C−D 的符号及末态校正。离散点不代表临界值。",
+      "evidence_role": "sensitivity",
+      "comparison_scope": [
+        "main",
+        "test"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/test",
+      "suggested_file": "FS_3_预报偏差与节费.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "日内光伏预报偏差",
+        "relation": "对",
+        "core_metric": "新增预报节费的影响",
+        "caption": "日内光伏预报偏差对新增预报节费的影响",
+        "file_slug": "预报偏差与节费"
+      },
+      "data_semantics": {
+        "observation_unit": "年度策略对照",
+        "structure": "parameter_scan",
+        "x_field": "shift_pct",
+        "y_fields": [
+          "ctrl_saving",
+          "ctrl_adjusted"
+        ],
+        "comparison_design": "aggregate",
+        "group_field": "question"
+      }
+    },
+    {
+      "task_id": "MAIN_F2_4",
+      "chart_id": "F2_4",
+      "problem": "Q2",
+      "data_artifact_id": "T2_8_revision",
+      "data_file": "solve/q2/outcome/T2_8_revision.csv",
+      "required_columns": [
+        "plan_date",
+        "r2_yuan",
+        "r4_yuan",
+        "policy",
+        "group",
+        "saving_yuan"
+      ],
+      "recommended_chart": "配对点图",
+      "purpose": "取第2问 A，分别按同一分支配对每个模板日，保留高、低负荷标签和费用增加日。",
+      "argument_role": "固定价日前购电改变预测与储能反馈后的实付费用",
+      "core_claim": "取第2问 A，分别按同一分支配对每个模板日，保留高、低负荷标签和费用增加日。",
+      "evidence_role": "comparison",
+      "comparison_scope": [
+        "main",
+        "test"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/q2",
+      "suggested_file": "F2_4_两版同路径日费.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "固定价日前购电",
+        "relation": "改变预测与储能反馈后的",
+        "core_metric": "实付费用",
+        "caption": "固定价日前购电改变预测与储能反馈后的实付费用",
+        "file_slug": "两版同路径日费"
+      },
+      "data_semantics": {
+        "observation_unit": "策略内配对日",
+        "structure": "paired_comparison",
+        "x_field": "plan_date",
+        "y_fields": [
+          "r2_yuan",
+          "r4_yuan"
+        ],
+        "comparison_design": "paired",
+        "id_field": "plan_date",
+        "group_field": "policy"
+      }
+    },
+    {
+      "task_id": "MAIN_F3_4",
+      "chart_id": "F3_4",
+      "problem": "Q3",
+      "data_artifact_id": "T3_8_revision",
+      "data_file": "solve/q3/outcome/T3_8_revision.csv",
+      "required_columns": [
+        "plan_date",
+        "r2_yuan",
+        "r4_yuan",
+        "policy",
+        "group",
+        "saving_yuan"
+      ],
+      "recommended_chart": "配对点图",
+      "purpose": "取第3问 D，分别按同一分支配对每个模板日，保留高、低负荷标签和费用增加日。",
+      "argument_role": "固定价分批调整改变预测与储能反馈后的实付费用",
+      "core_claim": "取第3问 D，分别按同一分支配对每个模板日，保留高、低负荷标签和费用增加日。",
+      "evidence_role": "comparison",
+      "comparison_scope": [
+        "main",
+        "test"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/q3",
+      "suggested_file": "F3_4_两版同路径日费.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "固定价分批调整",
+        "relation": "改变预测与储能反馈后的",
+        "core_metric": "实付费用",
+        "caption": "固定价分批调整改变预测与储能反馈后的实付费用",
+        "file_slug": "两版同路径日费"
+      },
+      "data_semantics": {
+        "observation_unit": "策略内配对日",
+        "structure": "paired_comparison",
+        "x_field": "plan_date",
+        "y_fields": [
+          "r2_yuan",
+          "r4_yuan"
+        ],
+        "comparison_design": "paired",
+        "id_field": "plan_date",
+        "group_field": "policy"
+      }
+    },
+    {
+      "task_id": "MAIN_F4_4",
+      "chart_id": "F4_4",
+      "problem": "Q4",
+      "data_artifact_id": "T4_8_revision",
+      "data_file": "solve/q4/outcome/T4_8_revision.csv",
+      "required_columns": [
+        "plan_date",
+        "r2_yuan",
+        "r4_yuan",
+        "policy",
+        "group",
+        "saving_yuan"
+      ],
+      "recommended_chart": "配对点图",
+      "purpose": "取第4问 A、D，分别按同一分支配对每个模板日，保留高、低负荷标签和费用增加日。",
+      "argument_role": "波动价购电改变预测与储能反馈后的实付费用",
+      "core_claim": "取第4问 A、D，分别按同一分支配对每个模板日，保留高、低负荷标签和费用增加日。",
+      "evidence_role": "comparison",
+      "comparison_scope": [
+        "main",
+        "test"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/q4",
+      "suggested_file": "F4_4_两版同路径日费.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "波动价购电",
+        "relation": "改变预测与储能反馈后的",
+        "core_metric": "实付费用",
+        "caption": "波动价购电改变预测与储能反馈后的实付费用",
+        "file_slug": "两版同路径日费"
+      },
+      "data_semantics": {
+        "observation_unit": "策略内配对日",
+        "structure": "paired_comparison",
+        "x_field": "plan_date",
+        "y_fields": [
+          "r2_yuan",
+          "r4_yuan"
+        ],
+        "comparison_design": "paired",
+        "id_field": "plan_date",
+        "group_field": "policy"
+      }
+    },
+    {
+      "task_id": "MAIN_FS_4",
+      "chart_id": "FS_4",
+      "problem": "TEST",
+      "data_artifact_id": "TS_36_variant_annual",
+      "data_file": "solve/test/outcome/TS_36_variant_annual.csv",
+      "required_columns": [
+        "variant",
+        "total_yuan",
+        "emergency_yuan",
+        "question",
+        "policy"
+      ],
+      "recommended_chart": "分组点图",
+      "purpose": "按问题和分支比较 相同窗口下 E0、E2 与各生效组合，辨别哪些机制导致紧急费变化。",
+      "argument_role": "即时充放与预测组合对年度实付费用的影响",
+      "core_claim": "按问题和分支比较 相同窗口下 E0、E2 与各生效组合，辨别哪些机制导致紧急费变化。",
+      "evidence_role": "sensitivity",
+      "comparison_scope": [
+        "main",
+        "test"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/test",
+      "suggested_file": "FS_4_消融与总费.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "即时充放与预测组合",
+        "relation": "对",
+        "core_metric": "年度实付费用的影响",
+        "caption": "即时充放与预测组合对年度实付费用的影响",
+        "file_slug": "消融与总费"
+      },
+      "data_semantics": {
+        "observation_unit": "年度变体",
+        "structure": "grouped_comparison",
+        "x_field": "variant",
+        "y_fields": [
+          "total_yuan",
+          "emergency_yuan"
+        ],
+        "comparison_design": "aggregate"
+      }
+    },
+    {
+      "task_id": "MAIN_FS_5",
+      "chart_id": "FS_5",
+      "problem": "TEST",
+      "data_artifact_id": "TS_32_bridge",
+      "data_file": "solve/test/outcome/TS_32_bridge.csv",
+      "required_columns": [
+        "prediction_mae",
+        "first_unused_kwh",
+        "question",
+        "policy",
+        "variant",
+        "plan_date"
+      ],
+      "recommended_chart": "分组点图",
+      "purpose": "剔除初始化日，按分支对照 E2、K12 与入选组合 的实际起点误差与首格未用电量。",
+      "argument_role": "零点状态估计误差与首格未用电量",
+      "core_claim": "剔除初始化日，按分支对照 E2、K12 与入选组合 的实际起点误差与首格未用电量。",
+      "evidence_role": "relationship",
+      "comparison_scope": [
+        "main",
+        "test"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/test",
+      "suggested_file": "FS_5_状态误差与首格浪费.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "零点状态估计误差",
+        "relation": "与",
+        "core_metric": "首格未用电量",
+        "caption": "零点状态估计误差与首格未用电量",
+        "file_slug": "状态误差与首格浪费"
+      },
+      "data_semantics": {
+        "observation_unit": "跨日样本",
+        "structure": "grouped_comparison",
+        "x_field": "prediction_mae",
+        "y_fields": [
+          "first_unused_kwh"
+        ],
+        "comparison_design": "aggregate"
+      }
+    },
+    {
+      "task_id": "MAIN_FS_6",
+      "chart_id": "FS_6",
+      "problem": "TEST",
+      "data_artifact_id": "TS_42_risk",
+      "data_file": "solve/test/outcome/TS_42_risk.csv",
+      "required_columns": [
+        "role",
+        "tail_mean_yuan",
+        "question",
+        "policy",
+        "date_set"
+      ],
+      "recommended_chart": "分组点图",
+      "purpose": "分问题和路径比较 E0、自选窗 E2 与正式策略，保持各自最高日和共同日期分开。",
+      "argument_role": "即时充放与预测组合对最高 17 日日均费用的影响",
+      "core_claim": "分问题和路径比较 E0、自选窗 E2 与正式策略，保持各自最高日和共同日期分开。",
+      "evidence_role": "validation",
+      "comparison_scope": [
+        "main",
+        "test"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/test",
+      "suggested_file": "FS_6_高费用日对照.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "即时充放与预测组合",
+        "relation": "对",
+        "core_metric": "最高 17 日日均费用的影响",
+        "caption": "即时充放与预测组合对最高 17 日日均费用的影响",
+        "file_slug": "高费用日对照"
+      },
+      "data_semantics": {
+        "observation_unit": "策略与日期组",
+        "structure": "grouped_comparison",
+        "x_field": "role",
+        "y_fields": [
+          "tail_mean_yuan"
+        ],
+        "comparison_design": "aggregate"
+      }
+    },
+    {
+      "task_id": "MAIN_FS_7",
+      "chart_id": "FS_7",
+      "problem": "TEST",
+      "data_artifact_id": "TS_41_effects",
+      "data_file": "solve/test/outcome/TS_41_effects.csv",
+      "required_columns": [
+        "contrast",
+        "saving_yuan",
+        "question",
+        "policy",
+        "period",
+        "day_group",
+        "eligible"
+      ],
+      "recommended_chart": "分组点图",
+      "purpose": "按相同窗口比较模块贡献与交互，单列重新选窗。仅用全期和已生效的比较项。",
+      "argument_role": "预测与执行模块的条件节费",
+      "core_claim": "按相同窗口比较模块贡献与交互，单列重新选窗。仅用全期和已生效的比较项。",
+      "evidence_role": "sensitivity",
+      "comparison_scope": [
+        "main",
+        "test"
+      ],
+      "required": true,
+      "output_dir": "plot/outcome/test",
+      "suggested_file": "FS_7_条件节费.png",
+      "width_hint": "wide",
+      "naming": {
+        "subject": "预测与执行模块",
+        "relation": "的",
+        "core_metric": "条件节费",
+        "caption": "预测与执行模块的条件节费",
+        "file_slug": "条件节费"
+      },
+      "data_semantics": {
+        "observation_unit": "模块对照",
+        "structure": "grouped_comparison",
+        "x_field": "contrast",
+        "y_fields": [
+          "saving_yuan"
+        ],
+        "comparison_design": "aggregate"
+      }
+    }
+  ]
+}

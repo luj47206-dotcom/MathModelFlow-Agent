@@ -43,7 +43,23 @@ def main():
     report("PDF renderer candidate", [] if any(map(shutil.which, ("pdftoppm","mutool","magick"))) else ["pdftoppm or equivalent"])
     print("Visual review requires actual page-by-page inspection.")
     vault = os.getenv("VAULT_ROOT")
-    print("Vault", "OK" if vault and (Path(vault) / "00-总导航/知识库总索引.md").is_file() else "SKIP")
+    if not vault:
+        print("Vault SKIP")
+    else:
+        tools = Path(__file__).resolve().parents[2] / "_references/vault"
+        root = tools / "knowledge" if vault == "@bundled" else Path(vault)
+        nav = root / "00-总导航"
+        if (nav / "知识库总索引.md").is_file() and not (nav / "组件索引.tsv").is_file():
+            print("Vault OK (legacy, manual only)")
+        else:
+            try:
+                check = subprocess.run(
+                    [sys.executable, "-B", str(tools / "vault_search.py"), "--root", vault, "--check"],
+                    capture_output=True, encoding="utf-8", errors="replace", timeout=30
+                )
+                print("Vault OK" if check.returncode == 0 else "Vault SKIP (index check failed)")
+            except (OSError, subprocess.TimeoutExpired):
+                print("Vault SKIP (check unavailable)")
     node = shutil.which("node")
     probe = Path(__file__).resolve().parents[2] / "04mind-plot/scripts/doctor.mjs"
     try:

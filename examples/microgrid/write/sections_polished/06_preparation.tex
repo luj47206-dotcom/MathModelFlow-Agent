@@ -1,0 +1,33 @@
+\section{统一时标与储能平衡}
+\subsection{从附件时刻到两个统计窗口}
+附件1给出144个时段，附件2与附件4分别在365天内提供同一时标的实测量。附件3包含1460批、共35040个带预见期的光伏数值。读取时分别核对日期、格序和批次，不用未来实测值填补预报。图\ref{fig:M1}概括共享约束及两条合约路径。
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.96\textwidth]{../Mind/outcome/M1.png}
+\caption{从重复日功率平衡到两类电价下的合约比较}\label{fig:M1}
+\end{figure}
+图\ref{fig:M1}中，日前和分批路径共用同一储能约束，在最后一步分别按波动价计费。执行过程中，两条路径的储电量可能不同。因此分别传递电量并独立结算。
+
+按假设1，计划日 $d$ 的第 $t$ 格从零点后 $10t$ 分钟开始，$1\leq t\leq144$。末格由本日合约覆盖次日零点后的十分钟。购电表按这144格统计，储能表则按前日第144格和本日第1至143格组成自然日。重复日按 $144,1,\ldots,143$ 求解再还原表序。2月1日零点接续一月的待机状态。年末账单计入12月31日的最后一个合约格。储能日表则截止当日24时。这样既不漏收电费，也不重复计入充放电量。
+
+\subsection{供需平衡与电池端功率}
+由十分钟折算系数 $\Delta=1/6$ h，令 $n_t=(L_t-P_t)\Delta$。每格可从已签合约、紧急购电和电池取电，余量可以充电或弃用。结合题设的设备限制，有
+\begin{equation}\label{eq:def_balance}
+\begin{aligned}
+a_t+e_t+b_t&=n_t+c_t+w_t,&
+ E_t&=E_{t-1}+\eta c_t-b_t/\eta,\\
+0\le c_t,b_t&\le H,\quad c_tb_t=0,&
+1200&\le E_t\le10800,\\
+g_t,a_t,e_t,w_t&\ge0,& H&=5000\Delta .
+\end{aligned}
+\end{equation}
+其中 $H$ 约为833.33 kWh。容量虽为12000 kWh，可用区间仅为其中的80\%。按假设2，一次完整充放的效率为0.81。式\eqref{eq:def_balance}既用于制定目标轨迹，也用于逐格核账。
+
+为避免充放电同时发生，选用有符号的内部增量 $u_t=E_t-E_{t-1}$。记 $[x]_+=\max(x,0)$，由充放电两个方向的效率得到
+\begin{equation}\label{eq:def_grid}
+\begin{aligned}
+c_t&=[u_t]_+/\eta,\quad b_t=\eta[-u_t]_+,\qquad
+-H/\eta\le u_t\le\eta H,\\
+c_t-b_t&=\max\{u_t/\eta,\eta u_t\}=\phi(u_t).
+\end{aligned}
+\end{equation}
+当 $u_t<0$ 时，电池减少一度内部电量只能向外供给0.9度。两段函数在零处相接，所需购电量的下界可由两个线性不等式表示。后续各问均用这一步消去充放互斥的乘积项。

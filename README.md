@@ -6,7 +6,7 @@
 
 **选哪道题、用什么方法、是否继续优化，都由参赛队决定。** Agent 先运行基线方案，参赛队审查结果后，再决定是否开展主方案求解。写作时，Agent 依据参赛队确认的结果整理图表、撰写正文并检查排版，最终由参赛队审定提交稿。
 
-[真实赛题案例](#真实赛题案例) · [协作流程](#参赛队与辅助系统如何协作) · [基线的作用](#为什么先做基线) · [项目安装](#项目安装) · [第一次使用](#第一次使用) · [分阶段操作指南](docs/getting-started.md) · [常见问题](docs/faq.md)
+[完整案例](examples/microgrid/README.md) · [数学建模知识库](knowledge-base/README.md) · [协作流程](#参赛队与辅助系统如何协作) · [基线的作用](#为什么先做基线) · [项目安装](#项目安装) · [第一次使用](#第一次使用) · [分阶段操作指南](docs/getting-started.md) · [常见问题](docs/faq.md)
 
 ## 真实赛题案例
 
@@ -22,7 +22,15 @@
 
 以 7 月 6 日为例，两套策略都没有紧急补购。新预报让平均绝对误差从 166.67 kW 降到 113.02 kW，调整合约却多花了 2,291.67 元。参赛队可以沿着这笔账，核对模型、图表和论文里的解释。
 
-[查看案例与 8 张精选图](examples/microgrid/README.md) · [阅读论文节选（6 页）](examples/microgrid/paper-excerpt.pdf) · [核对数据与验收记录](examples/microgrid/validation.md)
+[完整建模过程](examples/microgrid/README.md) · [35 页论文](examples/microgrid/paper.pdf) · [求解源码](examples/microgrid/support/code/) · [复算指南](examples/microgrid/reproduction.md) · [下载案例](https://github.com/luj47206-dotcom/MathModelFlow-Agent/releases/download/v0.3.0/microgrid.zip)
+
+## 数学建模知识库
+
+参赛队可以按问题查找建模方法。例如，微网案例需要判断光伏预报是否值得采用。检索工具会列出候选组件，说明各自的适用条件和风险。参赛队核对后，再决定如何用实际购电账单检验预报的价值。
+
+通用版收录 **19 类题型、61 张方法卡、432 张组件卡**，支持离线检索和直接阅读。每张组件卡都标注了核验状态。设置 `VAULT_ROOT=@bundled` 即可在工作流中启用。
+
+[浏览知识库](skills/_references/vault/knowledge/README.md) · [运行检索示例](knowledge-base/README.md) · [下载独立版](https://github.com/luj47206-dotcom/MathModelFlow-Agent/releases/download/v0.3.0/knowledge-base.zip)
 
 ## 参赛队与辅助系统如何协作
 
@@ -61,6 +69,8 @@
 [如何设计对照检验、选择方案并在论文中说明理由](docs/getting-started.md#怎样比较基线与主方案) · [微网案例中的两种对照](examples/microgrid/README.md#为什么要做两次对照)
 
 ## 项目安装
+
+完整安装包已包含通用知识库。参赛队可按需开启检索，默认跳过这一步。
 
 ### 方式一　让 Agent 协助安装
 
@@ -142,4 +152,4 @@ python install.py
 
 参赛队应事先查阅当届竞赛规则，确认允许使用 AI 的范围、使用情况的披露方式及论文格式要求。提交前，请复核数据、引用和结论。
 
-[MIT 许可证](LICENSE) 允许使用、修改、商用和再发布。分发本项目的全部内容或实质性部分时，请保留版权声明和许可声明。第三方组件遵循各自的许可。
+[MIT 许可证](LICENSE) 允许使用、修改、商用和再发布项目代码。分发代码的全部内容或实质性部分时，请保留版权声明和许可声明。原创知识卡片、案例论文与图表的授权范围见[许可说明](NOTICE.md)。第三方组件遵循各自的许可。

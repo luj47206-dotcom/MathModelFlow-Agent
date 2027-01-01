@@ -1,0 +1,6 @@
+在 Windows 安装含 ctex 的 TeX Live 和宋体、黑体、Times New Roman。保持解压目录层级，在 write 目录执行以下命令。
+
+xelatex main_polished.tex
+bibtex main_polished
+xelatex main_polished.tex
+xelatex main_polished.tex

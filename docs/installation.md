@@ -118,7 +118,7 @@ $py
 | 思路图 | Node.js ≥20、可用的 `@oai/artifact-tool`、Windows PowerPoint COM | 可跳过 04mind-plot。仓库不包含 `@oai/artifact-tool` |
 | 论文编译 | XeLaTeX、ctex、模板字体（含 Times New Roman）和所需宏包。若用 BibTeX 管理参考文献，还需安装 BibTeX | 可先撰写正文，待依赖齐全后再编译并检查论文 |
 | PDF 复核 | pdftoppm、mutool、magick 或其他可逐页渲染的工具 | 未逐页复核时不可通过验收 |
-| 个人知识库 | 可选的 `VAULT_ROOT` 指向知识库根目录 | 未配置时跳过，不影响核心求解 |
+| 本地知识库 | `VAULT_ROOT` 可设为 `@bundled` 或外部库根目录，详见[检索指南](../skills/_references/vault/vault-knowledge-guide.md) | 未配置时跳过，不影响核心求解 |
 
 若已安装 `@oai/artifact-tool`，但脚本未能找到它，请设置 `ARTIFACT_TOOL_MODULE` 指向 `artifact_tool.mjs` 的绝对路径。环境变量须对启动 Agent 的进程可见。在独立 PowerShell 中设置的临时变量不会传给已打开的客户端。
 

@@ -1,0 +1,60 @@
+\section{重复日的购电计划与储能循环}
+\subsection{移峰的代价与可行域}
+问题一沿用式\eqref{eq:def_balance}，把附件1的光伏预测看作当日出力，要求零点一次购足并使第二天可重复同一计划。若允许日末电量下降，模型就可能靠耗用初始电量压低日费。因此将两个午夜状态同时固定在6000 kWh。
+
+即使光伏日发电量较大，发电高峰也无法直接满足晚间负荷。图\ref{fig:F1_1}将三列数据统一成交流侧单格电量，比较负载、光伏和实际选出的购电时段。
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.7\textwidth]{../plot/outcome/q1/F1_1_供需与购电量.png}
+\caption{重复日供需与购电量}\label{fig:F1_1}
+\end{figure}
+图\ref{fig:F1_1}显示，中午光伏一度超过负载，夜间外购量又可高于负载。以只允许光伏余量充电为基线，即增加 $u_t\leq\eta[-n_t]_+$。在低价时段购入一度电，充电后最多能向负载供给0.81度。因此，跨时段转移能降低购电费用的价格条件是 $p_{\rm low}<0.81p_{\rm high}$。可转移量还受各格储电量限制。主方案允许外购充电，联合求解全天计划。
+
+\subsection{线性化与重复日核验}
+用自然日顺序给内部时段重新编号。令 $a_t=g_t$、$e_t=0$，由 $w_t\geq0$ 和式\eqref{eq:def_grid}，用两个半空间代替分段函数，得到
+\begin{equation}\label{eq:q1_lp}
+\begin{aligned}
+J_1^*=\min_{g,u,E}\ &\sum_{t=1}^{144}p_tg_t\\
+\text{s.t.}\quad &g_t\geq0,\quad g_t\geq n_t+u_t/\eta,\quad g_t\geq n_t+\eta u_t,\\
+&E_t=E_{t-1}+u_t,\quad 1200\le E_t\le10800,\quad -H/\eta\le u_t\le\eta H,\\
+&E_0=E_{144}=6000 .
+\end{aligned}
+\end{equation}
+这里购电下界允许弃用光伏余量，但不能产生供电缺口。对任一可行解都可取 $w_t=g_t-n_t-\phi(u_t)$ 还原原约束，反向代入也成立。两种表示因而具有相同的可行购电计划。
+
+相同费用可能对应多条储能轨迹。第二次求解沿用式\eqref{eq:q1_lp}全部约束，增加辅助量 $h_t$，以较小吞吐量作为择优依据：
+\begin{equation}\label{eq:q1_tie}
+\min\sum_t h_t,\qquad h_t\geq u_t,\quad h_t\geq-u_t,\quad
+\sum_t p_tg_t\le J_1^*+10^{-7}.
+\end{equation}
+目标迫使 $h_t=|u_t|$。两次均用 HiGHS 对偶单纯形法\cite{dual}冷启动，取得的最大相对原对偶差为 $2.53\times10^{-15}$。这一核验支持给定重复日的最优费用，不保证轨迹唯一。
+
+\subsection{指定时段与全天答案}
+为核实跨日循环，图\ref{fig:F1_2}上半部按正充负放展示交流侧流量，下半部展示电池内部电量。表\ref{tab:buy1Q1}和表\ref{tab:bat1Q1}给出按题面时间顺序还原后的结果。
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.7\textwidth]{../plot/outcome/q1/F1_2_储能轨迹.png}
+\caption{充放电与储电量}\label{fig:F1_2}
+\end{figure}
+\begin{table}[!htbp]\centering\small
+\caption{重复日指定时段购电量（kWh）与全日费用（元）}\label{tab:buy1Q1}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{lrlrlr}\toprule
+时段 & 购电量 & 时段 & 购电量 & 时段 & 购电量 \\
+\midrule
+10:00-10:10 & 0.00 & 12:00-12:10 & 486.40 & 14:00-14:10 & 0.00 \\
+16:00-16:10 & 394.93 & 18:00-18:10 & 636.98 & 20:00-20:10 & 0.00 \\
+全日购电量 & 59482.70 & 全日购电费 & 35126.85 &  &  \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[!htbp]\centering\small
+\caption{重复日分段充放电量及首尾储电量（kWh）}\label{tab:bat1Q1}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{lrrlrr}\toprule
+时段 & 充电 & 放电 & 时段 & 充电 & 放电 \\
+\midrule
+0:00-4:00 & 4500.00 & 0.00 & 4:00-8:00 & 833.33 & 5947.42 \\
+8:00-12:00 & 3954.63 & 2121.42 & 12:00-16:00 & 6119.37 & 91.10 \\
+16:00-20:00 & 0.00 & 5068.69 & 20:00-24:00 & 5333.33 & 3571.31 \\
+0:00 & 储电量 & 6000.00 & 24:00 & 储电量 & 6000.00 \\
+\bottomrule\end{tabular}\end{table}
+图\ref{fig:F1_2}中两端均为6 MWh，最低和最高分别触及1.2与10.8 MWh。表\ref{tab:buy1Q1}显示20时起的十分钟内购电为零。表\ref{tab:bat1Q1}末四小时的充电与放电发生在不同格。全日充入20740.67 kWh，放出16799.94 kWh，符合往返效率。
+
+在上述日界下应计划外购59482.70 kWh，费用35126.85元。相较仅用剩余光伏充电的41324.77元，少付6197.92元，下降15.00\%。不配储能时费用为48052.05元。第一个比较保持电池容量不变，反映可用充电时段增加的价值。完整144格见 result1.xlsx，结论以单日出力实现且不计衰减为限。

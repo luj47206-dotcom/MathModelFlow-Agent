@@ -1,0 +1,11 @@
+/support/replay/
+/tmp/
+/plot/baseline/
+/展示版/图集/
+*.fig
+*.bbl
+*.blg
+*.out
+*.toc
+*.fls
+*.fdb_latexmk

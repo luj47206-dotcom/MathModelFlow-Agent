@@ -18,7 +18,7 @@ allowed-tools: Bash(*), Read
 | 04mind-plot | Node.js ≥20、@oai/artifact-tool、Windows PowerPoint COM。ARTIFACT_TOOL_MODULE 可指定 artifact_tool.mjs 的完整文件路径。注册检查不能代替实际导出。缺失时报告该模块不可用，其他模块可继续。 |
 | 论文编译 | XeLaTeX、ctex、模板字体及宏包。传统参考文献另需 BibTeX。必须实际编译并检查引用和资产。 |
 | 逐页复核 | pdftoppm、mutool、magick 或其他能完整渲染当前 PDF 的工具。探测到命令只代表存在候选工具。 |
-| 可选知识库 | 仅在配置 VAULT_ROOT 时按共享指南检查导航，未配置或不可读则提示并跳过。 |
+| 可选知识库 | 配置 `VAULT_ROOT` 后检查内置库（`@bundled`）或外部库的索引与路径。旧版总索引仅供手动查阅，未配置或不可读时跳过。 |
 
 脚本退出码只表示核心校验环境。逐项汇报其他能力，不能将退出码 0 解释为终稿通过。若为单独安装的技能目录，缺少清单时按上表列出包名。按当前平台给出缺失项的安装命令，用户确认后才安装，再用同一解释器重新检查。
 

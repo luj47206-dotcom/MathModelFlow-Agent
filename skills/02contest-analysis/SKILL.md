@@ -241,6 +241,8 @@ select/selection_handoff.json 存在
 
 ## Step C：Vault 第一轮广覆盖检索
 
+配置 TSV 库后，从本技能目录运行 `python ../_references/vault/vault_search.py "问题特征" --round 1 --track type_driven`。其余三路分别改写问题并指定 `constraint_driven`、`difficulty_driven`、`evidence_driven`。按实际结果汇总 coverage、topic_candidates 和候选路径，索引扫描数与深读数分开记录。未配置或不可用时记录跳过原因。
+
 **目标**：提高召回率，防止漏掉值得比较的路线。不得在本阶段直接冻结最终模型。
 
 **检索范围**：题型库、方法库、组件库、相关案例与论文组织知识。
@@ -254,7 +256,7 @@ select/selection_handoff.json 存在
 | 难点驱动 | 非凸、高维、混合变量、数据稀疏等 | 求解、数值稳定和数据处理经验 |
 | 证据需求驱动 | 需要证明的结论 | 验证、敏感性、图表论证与写作结构 |
 
-**阅读方式**：两层阅读——先对全部目录、标题、标签和摘要做覆盖检查；再对命中项深读适用条件、风险、来源和推荐组合。
+**阅读方式**：两层阅读——先对全部目录、标题、标签和摘要做覆盖检查；再对命中项深读适用条件、风险、验证状态和推荐组合。
 
 **输出**：完整扫描过程写入 `_audit/vault_scan.json`（coverage + round1_hits），不将无关全文塞入人类 Markdown。
 
@@ -283,6 +285,8 @@ select/selection_handoff.json 存在
 ---
 
 ## Step E：Vault 第二轮复检
+
+沿用 Step C 的脚本，指定 `--round 2`，按 `support`、`alternative`、`risk`、`omission` 分别构造复查问题。可用 `--focus` 补充已知条件。逐张核对原卡，列明冲突与备选，候选须经人工确认才可采用。
 
 针对拟采用路线做精确复检，防止确认偏误。
 
@@ -323,6 +327,8 @@ select/selection_handoff.json 存在
 ---
 
 ## Step G：Vault 第三轮继承
+
+使用 `--round 3`，按用途指定 `--track solve_details`、`--track verify_patterns` 或 `--track writing_structure`。只交接已确认的用途，禁止用候选 JSON 替代正式审计或自动改动冻结路线。
 
 发生在模型冻结之后，**不能再隐式改变变量、目标、约束、完整决策域或核心算法**。
 
@@ -797,17 +803,19 @@ Vault 状态：正常参考 / 标注单源 / 标注单组件 / 跳过
 
 ## `_audit/vault_scan.json` 结构
 
+以下只展示数据结构。按实际库和实际扫描更新数量。初始化时采用清单为空，未完成的门禁按现行合约记录为未通过，禁止预填通过或把候选视为已确认。
+
 ```json
 {
-  "vault_version": "20260725",
+  "vault_version": "bundled-3.5",
   "scan_time": "ISO-8601",
   "scan_run_id": "scan_YYYYMMDD_001",
 
   "coverage": {
     "directories": [
-      { "dir": "20-题型库", "total": 6, "scanned": 6 },
-      { "dir": "30-方法库", "total": 14, "scanned": 12, "skipped_reason": "2个方向与本题任务类型无关" },
-      { "dir": "40-组件库", "subdirs_scanned": 8, "total_components": 84, "title_scanned": 84, "deep_read": 18 }
+      { "dir": "20-题型库", "total": 19, "scanned": 19 },
+      { "dir": "30-方法库", "total": 61, "scanned": 61 },
+      { "dir": "40-组件库", "subdirs_scanned": 8, "total_components": 432, "title_scanned": 432, "deep_read": 0 }
     ]
   },
 

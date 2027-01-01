@@ -48,6 +48,7 @@ description: >
 - `analysis/02_求解规格.md`（数学事实、声明边界、paper_preparation、各问建模规格）；
 - `analysis/01_题目分析与建模路线.md`（全文叙事、推进逻辑、风险与兜底）；
 - `analysis/03_知识库参考与继承.md`（写作/验证/解释结构）；
+- 如需补查，只按[检索指南](../_references/vault/vault-knowledge-guide.md)使用 `--round 3 --track writing_structure`。人工确认后才可借鉴写作结构，保留原求解结论，正文不附内部路径。
 - `solve/workflow_status.json`（读取 `solution_basis`、`optimality_classification`、`decision_domain_audit` 以写入 paper_plan 的 metadata）；
 - 当前模式全部 `charts_manifest.json`、CSV、结果报告与 `solve/artifacts_manifest.json`；
 - `templates/latex/main.tex`（**强制** LaTeX 模板——导言区、章节结构、排版样式均由此模板定义，不得自行重写）；
